@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veteran Business Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокійний, поважний довідник, без пафосу; факти, строки, куди звертатися.
+   IDEA: папка з документами ветерана: кольорові закладки-категорії та картки-довідки.
+   PICTURE: сам робочий довідник (пошук, закладки, картки) одразу під заголовком.
+   COLOUR and TYPE: глибокий синій фон шапки, білий/графітовий папір, жовтий акцент; Unbounded + Golos Text.
+   LAYOUT: шапка з пошуком на всю ширину, рядок закладок, сітка карток, внизу номери та примітка. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f9,#0d1520);--paper:light-dark(#ffffff,#152131);--ink:light-dark(#121a24,#e8edf3);
+--mute:light-dark(#4a5868,#a7b4c3);--line:light-dark(#dbe1e8,#26364a);--deep:#0b3a6e;--deep2:light-dark(#0b3a6e,#0a2b52);
+--sun:#ffd23f;--chip:light-dark(#e9eef5,#1d2d42);--link:light-dark(#0b4f9c,#8cc0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{background:var(--deep2);color:#fff;padding-bottom:0}
+header .wrap{display:grid;gap:18px}
+h1{font:700 clamp(32px,6vw,52px)/1.05 Unbounded,sans-serif;margin:0;text-wrap:balance}
+.sub{font:500 clamp(18px,2.4vw,22px)/1.3 Unbounded,sans-serif;margin:-8px 0 0;color:var(--sun);text-wrap:balance}
+.lead{font-size:17px;max-width:62ch;margin:0;color:#d7e3f2}
+.lead b{color:var(--sun);font-weight:600}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.search label{flex:1 1 320px;position:relative}
+.search input{width:100%;font:inherit;font-size:17px;padding:14px 16px 14px 48px;border-radius:12px;border:2px solid transparent;background:#fff;color:#121a24;min-height:52px}
+.search input:focus{border-color:var(--sun);outline:none}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.top{display:flex;justify-content:flex-end;margin-bottom:-8px}.lang{display:inline-flex;border:1.5px solid #6f94c0;border-radius:10px;overflow:hidden}.lang button{font:600 15px "Golos Text",sans-serif;min-height:44px;min-width:56px;border:0;background:transparent;color:#fff;cursor:pointer}.lang button[aria-pressed=true]{background:var(--sun);color:#10223a}
+.aud{display:flex;flex-wrap:wrap;gap:8px}
+.aud button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #6f94c0;background:transparent;color:#fff;cursor:pointer}
+.aud button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#10223a;font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-top:10px;scrollbar-width:thin}
+.tabs button{flex:none;font:inherit;font-size:15px;min-height:46px;padding:10px 16px;border:0;border-radius:12px 12px 0 0;background:#164d8a;color:#dce8f6;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600}
+.tabs .n{opacity:.7;font-size:13px;margin-left:4px}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:15px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.card .cat{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.card h3{font:600 19px/1.25 "Golos Text",sans-serif;margin:0}
+.amt{display:inline-block;align-self:flex-start;background:light-dark(#fff4c7,#3a3110);color:light-dark(#5a4500,#ffe48a);font-weight:600;font-size:15px;padding:3px 10px;border-radius:8px}
+.card p{margin:0}
+dl{margin:0;display:grid;gap:8px;font-size:15px}
+dt{font-weight:600;font-size:13px;color:var(--mute)}
+dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-size:13px;background:var(--chip);padding:2px 9px;border-radius:999px;color:var(--mute)}
+.go{display:flex;align-items:center;gap:6px;font-weight:600;min-height:44px;text-decoration:none;border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}
+.go:hover{text-decoration:underline}
+.src{font-size:13px;color:var(--mute);font-weight:400}
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px;max-width:900px}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
+.empty button{font:inherit;min-height:44px;margin-top:10px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.phones{background:var(--deep2);color:#fff}
+.phones h2,.note h2{font:700 clamp(22px,3vw,30px)/1.1 Unbounded,sans-serif;margin:0 0 18px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.ph div{border:1px solid #3b6aa0;border-radius:12px;padding:14px 16px}
+.ph b{display:block;font:700 22px/1.2 Unbounded,sans-serif;color:var(--sun);white-space:nowrap}
+.ph span{font-size:15px;color:#d7e3f2}
+.note .wrap{max-width:820px}
+.note p{color:var(--mute);margin:0 0 12px}
+footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:600px){.tabs button{font-size:14px;padding:9px 12px}h1{max-width:none}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top"><div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+  <h1>Veteran Business Hub</h1>
+  <p class="sub" data-k="sub">Бізнес-можливості, гранти та пільги для ветеранів і їхніх родин</p>
+  <p class="lead" data-k="lead">Гранти, кредити, статус ветеранського бізнесу, закупівлі та навчання для підприємців, а також виплати, лікування, житло, освіта й правова допомога. Для ветеранів, військовослужбовців, родин загиблих та іноземних захисників. Кожна картка: хто має право, як звернутися та посилання на офіційне джерело. <b>Актуально на 3 грудня 2026 року.</b></p>
+  <div class="search" role="search">
+   <label><span class="sr" style="position:absolute;left:-9999px" data-k="srch">Пошук</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a5868" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Пошук: житло, грант, лікування, ліки, проїзд…" autocomplete="off">
+   </label>
+  </div>
+  <div class="aud" id="aud" aria-label="Для кого"></div>
+  <nav class="tabs" id="tabs" aria-label="Категорії"></nav>
+ </div>
+</header>
+
+<main class="band" style="padding-top:24px">
+ <div class="wrap">
+  <div class="meta"><span id="count" aria-live="polite"></span><span data-k="chk">Перевіряйте умови на офіційному сайті перед зверненням</span></div>
+  <p class="intro" id="intro" hidden></p>
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+<section class="band phones" aria-labelledby="ph">
+ <div class="wrap">
+  <h2 id="ph" data-k="ph">Важливі номери</h2>
+  <div class="ph">
+   <div><b>0 800 505 217</b><span data-k="p1">Єдина ветеранська лінія Мінветеранів: консультації щодо послуг, прав і гарантій</span></div>
+   <div><b>0 800 213 103</b><span data-k="p2">Безоплатна правнича допомога (будні 8:00–18:00)</span></div>
+   <div><b>7333</b><span data-k="p3">Lifeline Ukraine: цілодобова психологічна підтримка ветеранів і родин</span></div>
+   <div><b>1545</b><span data-k="p4">Урядова гаряча лінія</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band note" aria-labelledby="nt">
+ <div class="wrap">
+  <h2 id="nt" data-k="nt">Важливо знати</h2>
+  <p data-k="n1">Інформацію зібрано 3 грудня 2026 року з відкритих джерел: сайтів Кабінету Міністрів, Мінветеранів, Мінекономіки, Міноборони, Пенсійного фонду, Державного центру зайнятості, Українського ветеранського фонду, «Дія.Бізнес», банків і громадських організацій. Розміри виплат, строки та умови програм часто змінюються, тому завжди перевіряйте актуальну інформацію за посиланням на офіційне джерело або у фахівця із супроводу ветеранів у своїй громаді.</p>
+  <p data-k="n2">Цей сайт є довідковим і не є офіційним ресурсом державного органу. Основні закони: <a href="https://zakon.rada.gov.ua/laws/show/3551-12">«Про статус ветеранів війни, гарантії їх соціального захисту»</a> та <a href="https://zakon.rada.gov.ua/laws/show/2011-12">«Про соціальний і правовий захист військовослужбовців та членів їх сімей»</a>.</p>
+ </div>
+</section>
+<footer data-k="ft">Veteran Business Hub · довідник для ветеранів, ветеранок та їхніх родин · укладено 03.12.2026</footer>
+
+<script>
+{
+const CATS=[
+ ["grant","Гранти","#e8590c","Grants"],["loan","Кредити","#f59f00","Loans"],["stat","Статус і закупівлі","#ae3ec9","Status & procurement"],["mentor","Навчання підприємців","#d6336c","Business training"],["disc","Знижки від бізнесу","#0ca678","Business discounts"],["abroad","За кордоном","#1971c2","Abroad"],
+ ["nav","Довідка і супровід","#5b6b7c","Help & guidance"],["pay","Виплати","#e0a800","Payments"],["pil","Пільги","#d9480f","Benefits"],
+ ["med","Здоров'я і реабілітація","#c2255c","Health & rehab"],["psy","Психологічна підтримка","#7048e8","Psychological support"],["home","Житло і земля","#1c7ed6","Housing & land"],
+ ["edu","Освіта","#0c8599","Education"],["job","Робота","#2b8a3e","Employment"],["law","Правова допомога","#495057","Legal aid"]];
+const AUD_EN={srv:"Serving personnel & families",for:"Foreign defenders",ubd:"Veterans / combatants",inv:"War-related disability",fam:"Families of the fallen & missing",rod:"Veterans’ family members"};
+const AUD_UK={srv:"Військовослужбовці та їхні родини",for:"Іноземні захисники",ubd:"Ветерани / УБД",inv:"Інвалідність внаслідок війни",fam:"Родини загиблих і зниклих",rod:"Члени сімей ветеранів"};
+const ALL=["ubd","inv","fam","rod"];
+const D=[
+{c:"nav",a:ALL,t:"Портал «Ветеран PRO»",d:"Єдине державне вікно з послугами, програмами та гарантіями. Персональний маршрут «Твій шлях» показує кроки від підтвердження статусу до отримання послуг; для кожної послуги вказано документи, закони та куди звертатися.",w:"Ветерани, особи з інвалідністю внаслідок війни, їхні родини та родини загиблих.",h:"Відкрийте портал, оберіть свій статус і перегляньте доступні послуги.",l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua",en:{"t": "“Veteran PRO” portal", "m": "", "d": "The state’s single window for services, programmes and guarantees. The personal “Your Path” route shows the steps from confirming your status to receiving services; each service lists the documents, laws and where to apply.", "w": "Veterans, people with war-related disabilities, their families and families of the fallen.", "h": "Open the portal, choose your status and browse the services available to you."}},
+{c:"nav",a:ALL,t:"Фахівець із супроводу ветеранів",d:"Персональний помічник у громаді: допомагає оформити статус і документи, виплати, лікування, протезування, психологічну допомогу, навчання, гранти та житлові програми. В Україні працює понад 2 800 таких фахівців, багато з них самі ветерани або члени їхніх родин.",w:"Ветерани, ветеранки, члени їхніх сімей та родини загиблих захисників.",h:"Знайдіть фахівця на платформі «Ветеран PRO у Дії» або зверніться до підрозділу з питань ветеранської політики вашої громади, району чи ОВА.",l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua",en:{"t": "Veteran support specialist", "m": "", "d": "A personal assistant in your community who helps with status and documents, payments, treatment, prosthetics, psychological help, education, grants and housing programmes. Over 2,800 specialists work across Ukraine, many of them veterans or family members themselves.", "w": "Veterans, their family members and families of fallen defenders.", "h": "Find a specialist on the “Veteran PRO in Diia” platform or contact the veterans’ policy unit of your community, district or regional administration."}},
+{c:"nav",a:ALL,t:"Єдина ветеранська лінія",m:"0 800 505 217",d:"Безкоштовна гаряча лінія Мінветеранів спільно з Товариством Червоного Хреста: роз'яснення прав, допомога у вирішенні проблем, зв'язок зі спеціалістами міністерства, психосоціальна підтримка.",w:"Ветерани, їхні родини та рідні загиблих.",h:"Телефонуйте 0 800 505 217 (безкоштовно).",l:"https://www.kmu.gov.ua/news/blyzko-12-tys-zvernen-veteraniv-veteranok-ta-ikhnikh-ridnykh-opratsiuvala-iedyna-veteranska-liniia",s:"kmu.gov.ua",en:{"t": "Unified Veterans Line", "m": "0 800 505 217", "d": "Free hotline of the Ministry of Veterans Affairs with the Ukrainian Red Cross: explains rights, helps solve problems, connects you with ministry specialists and offers psychosocial support.", "w": "Veterans, their families and relatives of the fallen.", "h": "Call 0 800 505 217 (free)."}},
+{c:"nav",a:["ubd","inv","fam"],t:"Статус УБД, особи з інвалідністю внаслідок війни, члена сім'ї загиблого",d:"Статус відкриває доступ до більшості пільг і програм. Посвідчення можна мати також у цифровому вигляді в застосунку «Дія».",w:"Захисники, які брали безпосередню участь у бойових діях або забезпеченні оборони; особи з інвалідністю внаслідок війни; члени сімей загиблих (померлих) захисників.",h:"Чинні військовослужбовці звертаються через військову частину; звільнені та родини загиблих — до відповідних комісій та органів ветеранської політики. Покроковий маршрут є на «Ветеран PRO».",l:"https://zakon.rada.gov.ua/laws/show/3551-12",s:"zakon.rada.gov.ua",en:{"t": "Combatant (UBD), war-disability and fallen defender’s family status", "m": "", "d": "Status unlocks most benefits and programmes. The certificate can also be held digitally in the Diia app.", "w": "Defenders who took direct part in combat or defence; people with war-related disabilities; family members of fallen (deceased) defenders.", "h": "Serving personnel apply through their military unit; discharged veterans and families apply to the relevant commissions and veterans’ policy bodies. The step-by-step route is on Veteran PRO."}},
+{c:"pay",a:["ubd","inv","fam"],t:"Разова грошова допомога до Дня Незалежності",m:"від 450 до 3 100 грн",d:"Щорічна виплата (раніше її виплачували до 5 травня). У 2026 році: особи з інвалідністю внаслідок війни I гр. — 3 100 грн, II гр. — 2 900 грн, III гр. — 2 700 грн; учасники бойових дій — 1 000 грн; члени сімей загиблих (померлих) ветеранів і захисників — 650 грн; учасники війни — 450 грн.",w:"Ветерани війни та члени сімей загиблих згідно з постановою КМУ № 602 від 13.05.2026.",h:"Нараховується органами Пенсійного фонду за наявними даними; якщо виплату не отримали, зверніться до ПФУ або через вебпортал.",l:"https://www.kmu.gov.ua/npas/noi-zakonamy-ukrainertvy-natsystskykh-peresliduvan-u-2026-rotsi-i-602",s:"kmu.gov.ua · постанова № 602",en:{"t": "One-off payment for Independence Day", "m": "UAH 450 to 3,100", "d": "Annual payment (previously paid before 5 May). In 2026: war-related disability group I UAH 3,100, group II UAH 2,900, group III UAH 2,700; combatants UAH 1,000; family members of fallen (deceased) veterans and defenders UAH 650; war participants UAH 450.", "w": "War veterans and families of the fallen under Cabinet Resolution No. 602 of 13.05.2026.", "h": "Accrued by the Pension Fund from its records; if you did not receive it, contact the Pension Fund or use its web portal."}},
+{c:"pay",a:["inv"],t:"Одноразова допомога при встановленні інвалідності",m:"до 1 331 200 грн",d:"Якщо інвалідність пов'язана із захистом Батьківщини або пораненням: I група — 1 331 200 грн, II — 998 400 грн, III — 832 000 грн (2026 рік, від прожиткового мінімуму 3 328 грн). Якщо пов'язана з проходженням служби — менші суми. Виплачується також при частковій втраті працездатності без групи.",w:"Військовослужбовці та звільнені зі служби, яким встановлено інвалідність або втрату працездатності.",h:"Чинні військовослужбовці — через свою військову частину; звільнені — через ТЦК та СП.",l:"https://www.kmu.gov.ua/news/vyplaty-viiskovosluzhbovtsiam-pry-vstanovlenni-invalidnosti-u-2026-rotsi",s:"kmu.gov.ua · Міноборони",en:{"t": "One-off payment when a disability is established", "m": "up to UAH 1,331,200", "d": "If the disability is linked to defending the country or to a wound: group I UAH 1,331,200, group II UAH 998,400, group III UAH 832,000 (2026, based on a subsistence minimum of UAH 3,328). Lower amounts apply if linked to service in general. Also paid for partial loss of working capacity without a group.", "w": "Serving and discharged military personnel who have been assigned a disability or loss of working capacity.", "h": "Serving personnel apply through their military unit; discharged personnel through their territorial recruitment and social support centre (TCC)."}},
+{c:"pay",a:["fam"],t:"Одноразова допомога у разі загибелі захисника",m:"15 млн грн",d:"Виплата членам сім'ї військовослужбовця, який загинув під час захисту Батьківщини. Частину суми виплачують одразу, решту — частинами щомісяця. Родини загиблих і зниклих безвісти мають рівні умови соціальної підтримки. Сума ділиться порівну між усіма членами сім'ї, які мають право (наприклад, троє отримувачів — по 5 млн грн). Ключовий документ — висновок ВЛК про зв'язок смерті із захистом Батьківщини (постанова КМУ № 168).",w:"Члени сім'ї загиблого (дружина/чоловік, діти, батьки, утриманці) відповідно до закону.",h:"Кожен отримувач подає власну заяву до ТЦК та СП за місцем проживання (особисто або за нотаріальною довіреністю); перелік документів — на сайті Міноборони.",l:"https://mod.gov.ua/news/viplata-odnorazovoyi-groshovoyi-dopomogi-u-razi-zagibeli-abo-smerti-vijskovosluzhbovczya-shho-potribno-znati",s:"mod.gov.ua",en:{"t": "One-off payment if a defender is killed", "m": "UAH 15 million", "d": "Paid to the family of a service member killed defending Ukraine. Part is paid at once and the rest in monthly instalments. Families of the fallen and the missing have equal social support conditions. The sum is split equally among all eligible family members (e.g. three recipients get UAH 5 million each). The key document is the military medical commission (VLK) conclusion linking the death to defending Ukraine (CMU Resolution No. 168).", "w": "Family members of the fallen (spouse, children, parents, dependants) as defined by law.", "h": "Each recipient files their own application at the TCC where they live (in person or via notarised power of attorney); the document list is on the Ministry of Defence website."}},
+{c:"pay",a:["inv","fam"],t:"Пенсія по інвалідності та в разі втрати годувальника",d:"Особам з інвалідністю внаслідок війни призначають пенсію з підвищеннями; члени сімей загиблих мають право на пенсію у зв'язку з втратою годувальника та підвищення, передбачені законом.",w:"Особи з інвалідністю внаслідок війни; непрацездатні члени сімей загиблих (померлих) захисників.",h:"Подайте заяву до Пенсійного фонду особисто, через вебпортал ПФУ або «Дію».",l:"https://www.pfu.gov.ua/",s:"pfu.gov.ua",en:{"t": "Disability and survivor’s pensions", "m": "", "d": "People with war-related disabilities receive a pension with supplements; family members of the fallen are entitled to a survivor’s pension and the increases set by law.", "w": "People with war-related disabilities; dependent family members of fallen (deceased) defenders.", "h": "Apply to the Pension Fund in person, via its web portal or via Diia."}},
+{c:"pil",a:["ubd","inv","fam"],t:"Знижка на житлово-комунальні послуги",m:"75% або 100%",d:"Учасникам бойових дій — 75% знижки на утримання житла, газ, електроенергію, воду та вивезення сміття в межах соціальних норм; для будинків без центрального опалення — на паливо. Особам з інвалідністю внаслідок війни — 100%. Члени сімей загиблих мають знижку відповідно до ст. 15 закону.",w:"УБД, особи з інвалідністю внаслідок війни та члени їхніх сімей, що проживають разом; родини загиблих.",h:"Подайте заяву через «Дію», вебпортал Пенсійного фонду або в ЦНАП.",l:"https://www.pfu.gov.ua/",s:"pfu.gov.ua · ст. 12–15 закону",en:{"t": "Discount on housing and utility bills", "m": "75% or 100%", "d": "Combatants get 75% off maintenance, gas, electricity, water and waste collection within social norms, and on fuel for homes without central heating. People with war-related disabilities get 100%. Families of the fallen get a discount under Article 15 of the law.", "w": "Combatants, people with war-related disabilities and family members living with them; families of the fallen.", "h": "Apply via Diia, the Pension Fund web portal or an administrative service centre (TsNAP)."}},
+{c:"pil",a:["ubd","inv"],t:"Безоплатний проїзд",d:"Безоплатний проїзд у міському (крім таксі) та приміському транспорті. Міжміський проїзд: безоплатно раз на два роки в обидва боки або раз на рік зі знижкою 50%.",w:"Учасники бойових дій, особи з інвалідністю внаслідок війни.",h:"Пред'явіть посвідчення (паперове або в «Дії»); умови в громаді уточнюйте в органах соцзахисту.",l:"https://zakon.rada.gov.ua/laws/show/3551-12",s:"zakon.rada.gov.ua",en:{"t": "Free public transport", "m": "", "d": "Free travel on city (except taxis) and suburban transport. Intercity travel: free once every two years return, or once a year at 50% off.", "w": "Combatants, people with war-related disabilities.", "h": "Show your certificate (paper or in Diia); check local conditions with the social protection office."}},
+{c:"pil",a:["ubd","inv"],t:"Компенсація автоцивілки (ОСЦПВ)",d:"Держава компенсує вартість полісу обов'язкового страхування цивільної відповідальності водія. Діє і для вже завершених договорів.",w:"Учасники бойових дій та особи з інвалідністю внаслідок війни, які є власниками авто.",h:"Подайте заяву в «Дії».",l:"https://diia.gov.ua/news/kompensatsiia-avtotsyvilky-veteranam-teper-diie-i-dlia-zavershenykh-dohovoriv",s:"diia.gov.ua",en:{"t": "Car insurance (MTPL) refund", "m": "", "d": "The state refunds the cost of compulsory motor third-party liability insurance. This also applies to policies that have already ended.", "w": "Combatants and people with war-related disabilities who own a car.", "h": "Apply in Diia."}},
+{c:"pil",a:["ubd","inv","fam"],t:"Податкові пільги",d:"Підвищена податкова соціальна пільга (150%), яка зменшує податок на доходи з зарплати; пільги зі сплати земельного податку в межах норм та інші пільги за Податковим кодексом.",w:"УБД, особи з інвалідністю внаслідок війни, вдови (вдівці) загиблих та інші категорії за ПКУ.",h:"Подайте роботодавцю заяву про застосування пільги з копією посвідчення; щодо земельного податку — до податкової за місцем розташування ділянки.",l:"https://tax.gov.ua/",s:"tax.gov.ua",en:{"t": "Tax benefits", "m": "", "d": "An increased tax social benefit (150%) that reduces income tax on salary; land-tax relief within set norms and other benefits under the Tax Code.", "w": "Combatants, people with war-related disabilities, widows and widowers of the fallen and other categories under the Tax Code.", "h": "Give your employer an application with a copy of your certificate; for land tax, apply to the tax office where the plot is located."}},
+{c:"pil",a:["ubd","inv"],t:"Трудові гарантії",d:"14 днів щорічної додаткової оплачуваної відпустки, переважне право залишитися на роботі при скороченні, 100% оплати лікарняного незалежно від стажу, позачергове обслуговування в установах.",w:"Учасники бойових дій, особи з інвалідністю внаслідок війни.",h:"Подайте роботодавцю заяву та копію посвідчення.",l:"https://zakon.rada.gov.ua/laws/show/3551-12",s:"zakon.rada.gov.ua",en:{"t": "Employment guarantees", "m": "", "d": "14 extra days of paid annual leave, priority to keep your job during layoffs, 100% sick pay regardless of length of service, priority service in public institutions.", "w": "Combatants, people with war-related disabilities.", "h": "Give your employer an application and a copy of your certificate."}},
+{c:"pil",a:["ubd","inv"],t:"Компенсація переобладнання автомобіля",m:"до 70 000 грн",d:"Відшкодування фактичних витрат на переобладнання власного авто під потреби водія з інвалідністю (для авто, зареєстрованих після 1 січня 2026 року).",w:"Ветерани з інвалідністю, які пройшли навчання в автошколі та мають посвідчення водія з відповідними позначками.",h:"Погодьте переобладнання, виконайте роботи в сертифікованому СТО, зареєструйте авто в ТСЦ МВС і подайте заяву до підрозділу ветеранської політики ОВА, РДА чи громади. Розгляд — 3 робочі дні.",l:"https://www.kmu.gov.ua/news/derzhava-kompensuvatyme-veteranam-i-veterankam-z-invalidnistiu-vytraty-na-pereobladnannia-avtivok",s:"kmu.gov.ua",en:{"t": "Refund for adapting a car", "m": "up to UAH 70,000", "d": "Reimbursement of actual costs of adapting your own car for a driver with a disability (for cars registered after 1 January 2026).", "w": "Veterans with disabilities who completed driving school and hold a licence with the required marks.", "h": "Get the adaptation approved, have it done at a certified garage, register the car at a Ministry of Internal Affairs service centre and apply to the veterans’ policy unit of your regional, district or community administration. Review takes 3 working days."}},
+{c:"med",a:["ubd","inv"],t:"Безоплатні ліки, медогляд і санаторне лікування",d:"Безоплатне отримання ліків за рецептами, щорічне медичне обстеження, позачергове обслуговування в закладах охорони здоров'я, санаторно-курортне лікування.",w:"Учасники бойових дій, особи з інвалідністю внаслідок війни.",h:"Зверніться до свого сімейного лікаря; щодо путівок — до органу соцзахисту чи ветеранської політики громади.",l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua",en:{"t": "Free medicines, check-ups and sanatorium treatment", "m": "", "d": "Free prescription medicines, an annual medical check-up, priority service in health facilities, sanatorium and spa treatment.", "w": "Combatants, people with war-related disabilities.", "h": "Ask your family doctor; for sanatorium vouchers, contact the social protection or veterans’ policy office in your community."}},
+{c:"med",a:ALL,t:"Реабілітація за програмою медичних гарантій",d:"Безоплатна реабілітація в гострому, післягострому та довготривалому періодах, амбулаторно та в стаціонарі, у закладах, що мають договір із НСЗУ.",w:"Усі громадяни, зокрема ветерани та їхні родини.",h:"Отримайте електронне направлення від лікаря і оберіть заклад із договором з НСЗУ.",l:"https://nszu.gov.ua/",s:"nszu.gov.ua",en:{"t": "Rehabilitation under the medical guarantees programme", "m": "", "d": "Free rehabilitation in acute, post-acute and long-term periods, outpatient and inpatient, at facilities contracted by the National Health Service (NHSU).", "w": "Everyone, including veterans and their families.", "h": "Get an e-referral from your doctor and choose a facility contracted by the NHSU."}},
+{c:"med",a:["inv"],t:"Протезування та допоміжні засоби",d:"Безоплатне протезування та забезпечення засобами реабілітації (крісла колісні, слухові апарати тощо) за державний кошт.",w:"Особи з інвалідністю внаслідок війни, поранені захисники.",h:"Маршрут і перелік закладів — на «Ветеран PRO»; допомогу в оформленні надає фахівець із супроводу.",l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua",en:{"t": "Prosthetics and assistive devices", "m": "", "d": "Free prosthetics and rehabilitation aids (wheelchairs, hearing aids and more) at state expense.", "w": "People with war-related disabilities, wounded defenders.", "h": "The route and list of providers are on Veteran PRO; a veteran support specialist can help with the paperwork."}},
+{c:"med",a:ALL,t:"Superhumans Center",d:"Центр протезування, реконструктивної хірургії, реабілітації та психологічної підтримки; також консультує з питань працевлаштування та відкриття бізнесу.",w:"Ветерани, поранені, люди, що повернулися з полону, та члени їхніх родин.",h:"Подайте заявку на сайті центру.",l:"https://superhumans.com/veteranam/",s:"superhumans.com · громадська організація",en:{"t": "Superhumans Center", "m": "", "d": "A centre for prosthetics, reconstructive surgery, rehabilitation and psychological support; it also advises on jobs and starting a business.", "w": "Veterans, the wounded, people returned from captivity and their families.", "h": "Apply on the centre’s website."}},
+{c:"psy",a:ALL,t:"Безоплатна психологічна допомога від Мінветеранів",d:"Держава оплачує консультації психологів і психотерапевтів для ветеранів та їхніх родин. Процедуру спрощено: фахівець із супроводу може залучити спеціалістів за потреби.",w:"Ветерани, ветеранки, члени їхніх сімей, родини загиблих захисників.",h:"Зверніться до фахівця із супроводу, структурного підрозділу ветеранської політики громади або оберіть надавача за алгоритмом Мінветеранів.",l:"https://mva.gov.ua/media/1/11_Алгоритм_дій__безоплатна_психологічна_допомога.pdf",s:"mva.gov.ua · алгоритм дій",en:{"t": "Free psychological help from the Ministry of Veterans Affairs", "m": "", "d": "The state pays for sessions with psychologists and psychotherapists for veterans and their families. The procedure has been simplified: a support specialist can bring in experts when needed.", "w": "Veterans, their family members and families of fallen defenders.", "h": "Contact a support specialist or your community’s veterans’ policy unit, or choose a provider using the ministry’s step-by-step guide."}},
+{c:"psy",a:["ubd","inv"],t:"Медико-психологічний супровід при залежностях",d:"Держава оплачує медико-психологічний супровід ветеранів із залежностями (алкогольною, наркотичною, ігровою) для повернення до повноцінного життя.",w:"Ветерани та ветеранки.",h:"Зверніться до сімейного лікаря або фахівця із супроводу ветеранів.",l:"https://www.kmu.gov.ua/news/povernennia-do-povnotsinnoho-zhyttia-derzhava-oplachuvatyme-medyko-psykholohichnyi-suprovid-veteraniv-iz-zalezhnostiamy",s:"kmu.gov.ua",en:{"t": "Medical and psychological support for addictions", "m": "", "d": "The state pays for medical and psychological support for veterans with alcohol, drug or gambling addictions to help them return to a full life.", "w": "Veterans.", "h": "Ask your family doctor or a veteran support specialist."}},
+{c:"psy",a:ALL,t:"Lifeline Ukraine — лінія психологічної підтримки",m:"7333",d:"Цілодобова безкоштовна і конфіденційна лінія психологічної підтримки та запобігання суїцидам для ветеранів і їхніх близьких.",w:"Усі, хто потребує підтримки.",h:"Телефонуйте 7333 з мобільного.",l:"https://moz.gov.ua/article/news/kontakti-psihologichnoi-pidtrimki-dlja-veteraniv",s:"moz.gov.ua",en:{"t": "Lifeline Ukraine support line", "m": "7333", "d": "Free, confidential 24/7 psychological support and suicide-prevention line for veterans and their loved ones.", "w": "Anyone who needs support.", "h": "Call 7333 from a mobile phone."}},
+{c:"home",a:["inv","fam"],t:"Грошова компенсація на придбання житла",d:"Замість черги на квартиру — кошти на спецрахунок для купівлі житла. Сума залежить від нормативної площі, вартості будівництва в регіоні та коефіцієнтів для великих міст (постанова № 719).",w:"Особи з інвалідністю I–II групи внаслідок війни; члени сімей загиблих захисників; окремо — ВПО з інвалідністю III групи або статусом УБД, які втратили житло (постанова № 280).",h:"Подайте заяву до органу соцзахисту, громади або ЦНАП; після рішення комісії відкрийте рахунок і придбайте житло у визначений строк.",l:"https://www.kmu.gov.ua/news/uriad-rozshyriuie-pidtrymku-veteraniv-veteranok-ta-ikhnikh-rodyn",s:"kmu.gov.ua",en:{"t": "Cash compensation to buy a home", "m": "", "d": "Instead of waiting for a state flat, funds are paid into a special account to buy a home. The amount depends on the standard floor area, regional construction costs and coefficients for big cities (Resolution No. 719).", "w": "People with war-related disability groups I–II; families of fallen defenders; separately, displaced people with group III war disability or combatant status who lost their home (Resolution No. 280).", "h": "Apply to the social protection office, your community or a TsNAP; after the commission’s decision, open an account and buy a home within the set time."}},
+{c:"home",a:["ubd","inv"],t:"Компенсація оренди житла",m:"до 6 656 грн/міс.",d:"Часткова компенсація оренди до 6 місяців (з продовженням на час амбулаторної реабілітації). Ліміти 2026 року: Київ, Львів, Дніпро, Одеса — до 6 656 грн; інші обласні центри — до 4 992 грн; інші населені пункти — до 3 328 грн (постанова № 252).",w:"Ветерани та захисники, які орендують житло і не мають іншого зареєстрованого місця проживання.",h:"Зверніться до підрозділу ветеранської політики громади або через фахівця із супроводу.",l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua · постанова № 252",en:{"t": "Rent compensation", "m": "up to UAH 6,656/month", "d": "Partial rent compensation for up to 6 months (extendable during outpatient rehabilitation). 2026 limits: Kyiv, Lviv, Dnipro, Odesa up to UAH 6,656; other regional centres up to UAH 4,992; other places up to UAH 3,328 (Resolution No. 252).", "w": "Veterans and defenders renting a home with no other registered residence.", "h": "Contact your community’s veterans’ policy unit or a support specialist."}},
+{c:"home",a:["ubd","inv"],t:"Житловий ваучер для ветеранів-ВПО",m:"2 млн грн",d:"Ваучер на купівлю житла або інвестування в будівництво (діє з 1 грудня 2025 року, перший етап).",w:"ВПО зі статусом УБД або особи з інвалідністю внаслідок війни, які проживали на окупованій території, мають чинну довідку ВПО, заяву в «єВідновленні» та не отримували іншої житлової допомоги.",h:"Подайте заяву в «Дії».",l:"https://diia.gov.ua/",s:"diia.gov.ua",en:{"t": "Housing voucher for displaced veterans", "m": "UAH 2 million", "d": "A voucher to buy a home or invest in construction (first stage, since 1 December 2025).", "w": "Internally displaced combatants or people with war-related disabilities who lived in occupied territory, hold a valid IDP certificate, have a claim in eVidnovlennia and have had no other housing support.", "h": "Apply in Diia."}},
+{c:"home",a:["ubd","inv","fam"],t:"Пільгова іпотека «єОселя»",m:"3% річних",d:"Кредит до 20 років під 3% на перші 10 років і 6% надалі. Перший внесок — від 10% (до 25 років включно) або від 20%.",w:"Військовослужбовці, ветерани та інші категорії програми; вік на кінець кредиту — не більше 70 років.",h:"Подайте заявку на порталі «єОселя» через «Дію».",l:"https://eoselia.diia.gov.ua/",s:"eoselia.diia.gov.ua",en:{"t": "“eOselia” affordable mortgage", "m": "3% a year", "d": "A loan for up to 20 years at 3% for the first 10 years and 6% after that. Down payment from 10% (age 25 and under) or from 20%.", "w": "Service members, veterans and other programme categories; no older than 70 at the end of the loan.", "h": "Apply on the eOselia portal via Diia."}},
+{c:"home",a:["ubd","inv","fam"],t:"Земельна ділянка",d:"Закон передбачає першочергове безоплатне отримання земельних ділянок для будівництва, садівництва чи ведення господарства. Під час воєнного стану безоплатна передача земель обмежена, але можна подати заяву та стати в чергу.",w:"УБД, особи з інвалідністю внаслідок війни, члени сімей загиблих.",h:"Подайте заяву до органу місцевого самоврядування (громади) за місцем розташування бажаної ділянки.",l:"https://land.gov.ua/",s:"land.gov.ua · Держгеокадастр",en:{"t": "Land plot", "m": "", "d": "The law gives priority free allocation of land for building, gardening or farming. Under martial law free transfer of land is restricted, but you can apply and join the queue.", "w": "Combatants, people with war-related disabilities, families of the fallen.", "h": "Apply to the local council (hromada) where the plot you want is located."}},
+{c:"edu",a:["ubd","inv"],t:"Освітній ваучер на перекваліфікацію",m:"до 33 280 грн",d:"Безоплатне професійне навчання або перекваліфікація за професіями з затвердженого переліку; якщо навчання дорожче, різницю доплачує сама людина.",w:"Демобілізовані учасники бойових дій та особи з інвалідністю внаслідок війни.",h:"Подайте онлайн-заяву або зверніться до центру зайнятості за місцем проживання; розгляд — до 3 робочих днів.",l:"https://www.dcz.gov.ua/",s:"dcz.gov.ua",en:{"t": "Education voucher for retraining", "m": "up to UAH 33,280", "d": "Free vocational training or retraining in professions from an approved list; if the course costs more, you pay the difference.", "w": "Demobilised combatants and people with war-related disabilities.", "h": "Apply online or at the employment centre where you live; review takes up to 3 working days."}},
+{c:"edu",a:ALL,t:"Платформа «Освіта для ветеранів»",d:"Пошук серед понад 1 600 освітніх програм: професійно-технічна, фахова передвища та вища освіта, з фільтрами доступності.",w:"Ветерани, ветеранки та члени їхніх сімей.",h:"Оберіть програму на платформі та подайте заявку до закладу.",l:"https://osvitaveteraniv.gov.ua/",s:"osvitaveteraniv.gov.ua",en:{"t": "“Education for Veterans” platform", "m": "", "d": "Search more than 1,600 programmes in vocational, pre-higher and higher education, with accessibility filters.", "w": "Veterans and their family members.", "h": "Pick a programme on the platform and apply to the institution."}},
+{c:"edu",a:["ubd","inv","fam","rod"],t:"Пільги на навчання для ветеранів і дітей",d:"Державне цільове фінансування навчання, соціальні стипендії, безоплатне проживання в гуртожитку; діти загиблих захисників і ветеранів мають пріоритет у садочках, школах і таборах та пільги при вступі.",w:"УБД, особи з інвалідністю внаслідок війни, їхні діти, діти загиблих захисників.",h:"Звертайтеся до закладу освіти та подавайте документи, що підтверджують статус.",l:"https://osvitaveteraniv.gov.ua/",s:"osvitaveteraniv.gov.ua",en:{"t": "Study benefits for veterans and children", "m": "", "d": "State-funded study places, social scholarships, free dormitory places; children of fallen defenders and of veterans get priority for kindergartens, schools and camps and admission benefits.", "w": "Combatants, people with war-related disabilities, their children, children of fallen defenders.", "h": "Contact the education institution and submit documents confirming your status."}},
+{c:"edu",a:ALL,t:"Безкоштовні IT-курси для ветеранів",d:"Mate Academy (QA, Python, аналітика, UI/UX), Brave IT Education (front-end, DevOps, IT HR), Prometheus «Ветеранське коло» та інші програми з кар'єрною підтримкою.",w:"Ветерани, а для частини програм — члени родин і родини загиблих.",h:"Подайте заявку на сайті програми; умови й регіони відрізняються.",l:"https://mate.academy/it-for-veterans",s:"mate.academy · громадські та приватні програми",en:{"t": "Free IT courses for veterans", "m": "", "d": "Mate Academy (QA, Python, analytics, UI/UX), Brave IT Education (front-end, DevOps, IT HR), Prometheus “Veterans’ Circle” and other programmes with career support.", "w": "Veterans; some programmes also accept family members and families of the fallen.", "h": "Apply on the programme’s website; conditions and regions vary."}},
+{c:"edu",a:["ubd"],t:"«Твоя зміна» від KSE",d:"Навчання робітничих професій: оператор верстатів з ЧПК, зварювання, складання електроніки — з практикою на виробництві партнерів.",w:"Ветерани та ветеранки.",h:"Подайте заявку на сайті програми.",l:"https://proftech.kse.ua/veteran-program",s:"proftech.kse.ua",en:{"t": "“Your Shift” by KSE", "m": "", "d": "Training in skilled trades: CNC machine operation, welding and electronics assembly, with hands-on practice at partner factories.", "w": "Veterans.", "h": "Apply on the programme’s website."}},
+{c:"edu",a:ALL,t:"Стипендія «Честь» Американського університету в Києві",d:"Стипендія на бакалаврат, що покриває 99% вартості навчання; магістерські програми для окремих категорій.",w:"Ветерани, вдови/вдівці та діти загиблих героїв; на магістратуру — подружжя загиблих, особи з інвалідністю внаслідок війни, УБД.",h:"Подайте заявку на сайті університету.",l:"https://auk.edu.ua/ua/stipendiyniy-fond-ayuk/",s:"auk.edu.ua",en:{"t": "“Honour” scholarship at American University Kyiv", "m": "", "d": "A bachelor’s scholarship covering 99% of tuition; master’s programmes for certain categories.", "w": "Veterans, widows/widowers and children of fallen heroes; for master’s, spouses of the fallen, people with war-related disabilities, combatants.", "h": "Apply on the university’s website."}},
+{c:"job",a:["ubd","inv"],t:"Державна програма «Ветеран.Робота» (2026–2027)",d:"Комплекс заходів для працевлаштування ветеранів: компенсації роботодавцям, професійна адаптація та підтримка на робочому місці.",w:"Ветерани та роботодавці, які їх наймають.",h:"Зверніться до центру зайнятості.",l:"https://www.dcz.gov.ua/",s:"dcz.gov.ua",en:{"t": "State programme “Veteran.Work” (2026–2027)", "m": "", "d": "A set of measures to help veterans find jobs: compensation for employers, professional adaptation and support in the workplace.", "w": "Veterans and the employers who hire them.", "h": "Contact the employment centre."}},
+{c:"job",a:["inv"],t:"Компенсація облаштування робочого місця",m:"до 120 000 грн",d:"Роботодавцям і ФОП компенсують облаштування робочого місця для людини з інвалідністю: обладнання, допоміжні технології, ПЗ, перекладача жестової мови. До 120 000 грн для I групи, до 80 000 грн для II групи.",w:"Роботодавці, що наймають або повертають на роботу ветерана з інвалідністю; ФОП та самозайняті з інвалідністю.",h:"Подайте заяву в «Дії» з КЕП протягом 180 днів або в центрі зайнятості.",l:"https://www.kmu.gov.ua/news/roboche-mistse-bez-barieriv-rozshyreno-prohramu-kompensatsii-za-oblashtuvannia-robochykh-mists-dlia-veteraniv-z-invalidnistiu",s:"kmu.gov.ua",en:{"t": "Compensation for adapting a workplace", "m": "up to UAH 120,000", "d": "Employers and sole traders are compensated for adapting a workplace for a person with a disability: equipment, assistive technology, software, sign-language interpreting. Up to UAH 120,000 for group I and up to UAH 80,000 for group II.", "w": "Employers who hire or take back a veteran with a disability; sole traders and self-employed people with disabilities.", "h": "Apply in Diia with a qualified e-signature within 180 days, or at the employment centre."}},
+{c:"grant",a:["ubd","inv","fam","rod"],t:"Грант для ветеранів і членів їхніх сімей",m:"до 1 млн грн",d:"Державний грант на створення або розвиток бізнесу. Сума залежить від кількості нових робочих місць: до 250 000 грн за одне, до 500 000 грн за два, до 1 млн грн за чотири (для ФОП, зареєстрованих щонайменше рік; грант покриває до 70% вартості проєкту). З 2026 року програма діє постійно, право мають також родини загиблих і зниклих безвісти, а успішні підприємці можуть отримати додатковий грант.",w:"Ветерани, УБД, особи з інвалідністю внаслідок війни, їхні подружжя, члени сімей загиблих і зниклих безвісти.",h:"Подайте заявку на порталі «Дія» або у відділенні Ощадбанку. Банки-партнери: Ощадбанк, ПриватБанк, Сенс Банк.",l:"https://diia.gov.ua/services/grant-dlya-veteraniv-ta-chleniv-yihnih-simej",s:"diia.gov.ua",en:{"t": "Grant for veterans and their families", "m": "up to UAH 1 million", "d": "A state grant to start or grow a business. The amount depends on new jobs: up to UAH 250,000 for one, up to UAH 500,000 for two, up to UAH 1 million for four (for sole traders registered at least a year; the grant covers up to 70% of the project). Since 2026 the programme runs permanently, families of the fallen and missing are eligible, and successful entrepreneurs can get an additional grant.", "w": "Veterans, combatants, people with war-related disabilities, their spouses, families of the fallen and missing.", "h": "Apply on the Diia portal or at an Oschadbank branch. Partner banks: Oschadbank, PrivatBank, Sense Bank."}},
+{c:"grant",a:["ubd","inv","fam","rod"],t:"Мікрогрант «Власна справа»",m:"до 1 млн грн",d:"Грант на відкриття або розвиток власної справи; сума залежить від кількості створених робочих місць, регіону та галузі (для дошкільної освіти та креативних індустрій — до 1 млн грн). Для військових родин зобов'язання призупиняються на час мобілізації чи полону. Можна отримати лише один грант: цей або грант для ветеранів.",w:"Громадяни, зокрема ветерани, батьки та повнолітні діти УБД, родини загиблих і зниклих безвісти.",h:"Подайте заявку в «Дії». Центр зайнятості розглядає її до 15 робочих днів, потім треба відкрити рахунок в уповноваженому банку.",l:"https://diia.gov.ua/services/grant-na-vlasnu-spravu",s:"diia.gov.ua",en:{"t": "“Own Business” microgrant", "m": "up to UAH 1 million", "d": "A grant to open or grow your own business; the amount depends on jobs created, region and sector (up to UAH 1 million for preschool education and creative industries). For military families obligations are paused during mobilisation or captivity. You can receive only one: this grant or the veterans’ grant.", "w": "Citizens, including veterans, parents and adult children of combatants, families of the fallen and missing.", "h": "Apply in Diia. The employment centre reviews it within 15 working days, then you open an account at an authorised bank."}},
+{c:"grant",a:["ubd","inv","fam"],t:"Грантовий конкурс «Варто» Українського ветеранського фонду",m:"500 тис.–1,5 млн грн",d:"Гранти на розвиток чинного ветеранського бізнесу зі співфінансуванням. Конкурси проводяться кілька разів на рік; відбір містить перевірку документів, експертну оцінку та публічний захист проєкту. Умови й виключені галузі змінюються з кожним конкурсом.",w:"Ветерани-ФОП та самозайняті, компанії, всі учасники яких мають статус ветерана, члени сімей загиблих захисників; бізнес зазвичай має бути зареєстрований щонайменше рік.",h:"Стежте за оголошеннями конкурсів і подавайте заявку на сайті фонду.",l:"https://veteranfund.com.ua/projects/",s:"veteranfund.com.ua",en:{"t": "Ukrainian Veterans Fund “Varto” grant contest", "m": "UAH 500k–1.5 million", "d": "Grants to grow an existing veteran business with co-financing. Contests run several times a year; selection includes a document check, expert review and a public pitch. Conditions and excluded sectors change with each contest.", "w": "Veteran sole traders and self-employed, companies whose members are all veterans, families of fallen defenders; the business usually must be registered for at least a year.", "h": "Watch for contest announcements and apply on the fund’s website."}},
+{c:"grant",a:["ubd","inv","fam"],t:"Компенсація витрат ветеранського бізнесу",m:"до 20 000 грн",d:"Український ветеранський фонд відшкодовує вже здійснені витрати на товари, обладнання та послуги для бізнесу. Діє на постійній основі, кошти надходять на рахунок ФОП.",w:"Ветерани-ФОП і самозайняті, а також члени їхніх сімей, що ведуть бізнес.",h:"Подайте заявку на сайті Українського ветеранського фонду з документами про оплату.",l:"https://veteranfund.com.ua/projects/",s:"veteranfund.com.ua",en:{"t": "Expense refund for veteran businesses", "m": "up to UAH 20,000", "d": "The Ukrainian Veterans Fund refunds money already spent on goods, equipment and services for the business. Runs permanently; funds go to the sole trader’s account.", "w": "Veteran sole traders and self-employed, and family members running a business.", "h": "Apply on the Ukrainian Veterans Fund website with proof of payment."}},
+{c:"grant",a:ALL,t:"Гранти «єРобота» на переробку, садівництво й теплиці",m:"до кількох млн грн",d:"Державні гранти на створення або розширення переробного підприємства, закладення саду, ягідника чи виноградника та будівництво теплиць. Ветерани беруть участь на загальних умовах; потрібне співфінансування та створення робочих місць.",w:"ФОП і юридичні особи, зокрема ветеранський бізнес.",h:"Подайте заявку в «Дії»; умови кожної програми уточнюйте на сторінці послуги.",l:"https://www.kmu.gov.ua/news/redyzain-hrantovoi-prohramy-dlia-pererobnykh-pidpryiemstv-uriad-onovyv-umovy",s:"kmu.gov.ua · diia.gov.ua",en:{"t": "“eRobota” grants for processing, orchards and greenhouses", "m": "up to several million UAH", "d": "State grants to set up or expand a processing business, plant an orchard, berry field or vineyard, or build greenhouses. Veterans take part on general terms; co-financing and job creation are required.", "w": "Sole traders and companies, including veteran businesses.", "h": "Apply in Diia; check the conditions of each programme on its service page."}},
+{c:"grant",a:["ubd","inv","fam","rod"],t:"Мікрогранти Kyiv Military Hub (Київ)",m:"до 200 000 грн",d:"Міська програма мікрогрантів на обладнання, меблі, транспорт, ліцензійне ПЗ, рекламу, оренду приміщення чи франшизу. Заявки розглядають щомісяця.",w:"Кияни зі статусом УБД, особи з інвалідністю внаслідок війни, члени сімей живих і загиблих захисників.",h:"Подайте заявку та документи в центрі Kyiv Military Hub.",l:"https://business.diia.gov.ua/news/mikrohranty-dlia-veteraniv-ta-chleniv-ikhnikh-simei-u-kyievi",s:"business.diia.gov.ua",en:{"t": "Kyiv Military Hub microgrants (Kyiv)", "m": "up to UAH 200,000", "d": "A city microgrant for equipment, furniture, transport, licensed software, advertising, renting premises or a franchise. Applications are reviewed monthly.", "w": "Kyiv residents with combatant status, war-related disabilities, family members of living and fallen defenders.", "h": "Submit an application and documents at a Kyiv Military Hub centre."}},
+{c:"grant",a:["ubd","inv","fam","rod"],t:"Ваучери для ветеранського бізнесу (Львівщина)",m:"до 100 000 грн",d:"Обласна програма: до 75 000 грн на консалтинг і маркетинг, до 100 000 грн на сертифікацію продукції, до 100 000 грн на участь у закордонних виставках; власний внесок від 15%.",w:"Ветерани, учасники АТО/ООС і члени їхніх сімей, які мають мікро-, малий чи середній бізнес у Львівській області без податкових боргів.",h:"Подайте проєкт і документи до департаменту економічної політики Львівської ОВА у визначені строки. Схожі програми мають і інші області: питайте в центрі «Дія.Бізнес» свого регіону.",l:"https://business.diia.gov.ua/news/vauchery-dlia-pidtrymky-biznesu-veteraniv-i-chleniv-ikhnikh-simei-u-lvivskii-oblasti",s:"business.diia.gov.ua",en:{"t": "Vouchers for veteran businesses (Lviv region)", "m": "up to UAH 100,000", "d": "Regional programme: up to UAH 75,000 for consulting and marketing, up to UAH 100,000 for product certification, up to UAH 100,000 for exhibitions abroad; own contribution from 15%.", "w": "Veterans, ATO/JFO participants and their families who own a micro, small or medium business in Lviv region with no tax debts.", "h": "Submit a project and documents to the Lviv Regional Administration’s economic policy department within the set deadlines. Other regions have similar programmes: ask your regional Diia.Business centre."}},
+{c:"grant",a:["ubd","fam","rod"],t:"Програми міжнародних донорів (МОМ, ЄС та інші)",d:"Міжнародна організація з міграції за фінансування ЄС разом із Мінветеранів проводила програму менторства й грантів (до 317 000 грн на бізнес). Донорські конкурси для ветеранів відкриваються регулярно, але мають обмежені строки й регіони.",w:"Ветерани, ветеранки та їхні рідні; регіони та умови залежать від конкретного конкурсу.",h:"Стежте за оголошеннями на «Дія.Бізнес», сайті Мінветеранів і в місцевому ветеранському просторі.",l:"https://www.kmu.gov.ua/news/vid-idei-do-biznesu-rezultaty-ta-novi-mozhlyvosti-finansovanoi-ies-prohramy-nastavnytstva-i-hrantiv-dlia-veteraniv-i-veteranok",s:"kmu.gov.ua",en:{"t": "International donor programmes (IOM, EU and others)", "m": "", "d": "The International Organization for Migration, funded by the EU and working with the Ministry of Veterans Affairs, ran a mentoring and grant programme (up to UAH 317,000 per business). Donor contests for veterans open regularly but have limited deadlines and regions.", "w": "Veterans and their relatives; regions and conditions depend on the contest.", "h": "Watch announcements on Diia.Business, the ministry’s website and your local veterans’ space."}},
+{c:"loan",a:ALL,t:"«Доступні кредити 5-7-9%»",m:"5–9% річних",d:"Державна програма пільгових кредитів для мікро-, малого та середнього бізнесу на інвестиції, обігові кошти й рефінансування. Ставку компенсує держава; ветеранський бізнес бере участь на загальних умовах.",w:"ФОП і компанії, що відповідають умовам програми.",h:"Зверніться до уповноваженого банку-учасника програми.",l:"https://www.kmu.gov.ua/news/dostupni-kredyty-5-7-9-shchotyzhneva-statystyka13042026",s:"kmu.gov.ua · Мінекономіки",en:{"t": "“Affordable Loans 5-7-9%”", "m": "5–9% a year", "d": "State programme of subsidised loans for micro, small and medium businesses for investment, working capital and refinancing. The state compensates part of the rate; veteran businesses take part on general terms.", "w": "Sole traders and companies that meet the programme’s conditions.", "h": "Contact a participating authorised bank."}},
+{c:"loan",a:["ubd","inv"],t:"ПриватБанк: «Ветеранське підприємництво»",d:"Кредити за програмами банку без комісії за видачу (0%) та рік безкоштовного обслуговування рахунку; банк обіцяє розширювати програму консультаціями та новими продуктами.",w:"Ветерани-ФОП або компанії, 100% кінцевими власниками яких є ветерани.",h:"Оформіть заявку на сторінці програми або в Приват24 для бізнесу; гаряча лінія для військових і ветеранів — 0 800 505 120.",l:"https://privatbank.ua/business/veterans",s:"privatbank.ua · комерційний банк",en:{"t": "PrivatBank “Veteran Entrepreneurship”", "m": "", "d": "Loans under the bank’s programmes with no issuance fee (0%) and a year of free account service; the bank plans to add consulting and new products.", "w": "Veteran sole traders or companies 100% ultimately owned by veterans.", "h": "Apply on the programme page or in Privat24 for Business; hotline for military and veterans 0 800 505 120."}},
+{c:"stat",a:["ubd","inv"],t:"Статус суб'єкта ветеранського підприємництва",d:"Офіційний статус ветеранського бізнесу за Законом «Про ветеранське підприємництво». Відкриває доступ до спеціальних програм, грантів і пріоритетів держави, банків і донорів; бізнес вноситься до Реєстру ветеранського бізнесу.",w:"Ветерани-ФОП, ветерани-самозайняті (адвокати, нотаріуси тощо), приватні компанії, засновниками чи кінцевими бенефіціарами яких є ветерани.",h:"Подайте заяву в «Дії».",l:"https://diia.gov.ua/news/status-veteranskoho-biznesu-podavaite-zaiavu-v-dii",s:"diia.gov.ua · kmu.gov.ua",en:{"t": "Veteran entrepreneurship status", "m": "", "d": "Official veteran business status under the Law “On Veteran Entrepreneurship”. It opens access to special programmes, grants and priorities from the state, banks and donors; the business is entered in the Veteran Business Register.", "w": "Veteran sole traders, self-employed veterans (lawyers, notaries, etc.), private companies whose founders or ultimate beneficiaries are veterans.", "h": "Apply in Diia."}},
+{c:"stat",a:["ubd","inv"],t:"Публічні закупівлі для ветеранського бізнесу",d:"Закон передбачає пріоритетний доступ ветеранського бізнесу до державних і місцевих замовлень, зокрема зарезервовані закупівлі (до 5% відповідних програм). Нові правила набирають чинності у 2027 році; для зарезервованих тендерів може вимагатися, щоб щонайменше 30% працівників належали до визначених категорій.",w:"Суб'єкти ветеранського підприємництва.",h:"Отримайте статус ветеранського бізнесу, зареєструйтеся на Prozorro та стежте за тендерами; почніть із невеликих допорогових закупівель.",l:"https://forbes.ua/columns/veteranskomu-biznesu-potribni-ne-lishe-granti-chomu-otrimati-derzhzamovlennya-zmozhut-ne-vsi-ta-shcho-robiti-kompaniyam-10092026-41859",s:"forbes.ua · аналітика",en:{"t": "Public procurement for veteran businesses", "m": "", "d": "The law gives veteran businesses priority access to state and local contracts, including reserved tenders (up to 5% of relevant programmes). The new rules take effect in 2027; reserved tenders may require at least 30% of staff to be from defined categories.", "w": "Veteran entrepreneurship entities.", "h": "Get veteran business status, register on Prozorro and follow tenders; start with small below-threshold purchases."}},
+{c:"stat",a:["inv"],t:"Компенсація облаштування робочого місця для ФОП з інвалідністю",m:"до 120 000 грн",d:"Ветерани з інвалідністю, які відкривають чи відновлюють власну справу, можуть отримати компенсацію за обладнання, допоміжні технології та ПЗ для свого робочого місця.",w:"ФОП і самозайняті з інвалідністю, зокрема внаслідок війни.",h:"Подайте заяву в «Дії» з КЕП протягом 180 днів після облаштування або в центрі зайнятості.",l:"https://www.kmu.gov.ua/news/roboche-mistse-bez-barieriv-rozshyreno-prohramu-kompensatsii-za-oblashtuvannia-robochykh-mists-dlia-veteraniv-z-invalidnistiu",s:"kmu.gov.ua",en:{"t": "Workplace adaptation refund for sole traders with disabilities", "m": "up to UAH 120,000", "d": "Veterans with disabilities who start or restart their own business can get compensation for equipment, assistive technology and software for their workplace.", "w": "Sole traders and self-employed people with disabilities, including war-related.", "h": "Apply in Diia with a qualified e-signature within 180 days of setting up, or at the employment centre."}},
+{c:"stat",a:["ubd","inv"],t:"Безкоштовні вакансії на Work.ua",d:"Ветеранський бізнес може рік безкоштовно розміщувати вакансії на Work.ua.",w:"Компанії та ФОП, власниками яких є ветерани.",h:"Зареєструйтеся як роботодавець на Work.ua і надішліть підтвердження статусу.",l:"https://www.work.ua/",s:"work.ua · приватна ініціатива",en:{"t": "Free job ads on Work.ua", "m": "", "d": "Veteran businesses can post job vacancies on Work.ua free for one year.", "w": "Companies and sole traders owned by veterans.", "h": "Register as an employer on Work.ua and send proof of status."}},
+{c:"mentor",a:ALL,t:"Центри «Дія.Бізнес»",d:"Безкоштовні консультації з реєстрації, податків, бізнес-плану, пошуку фінансування та грантів; заходи й навчання для підприємців, зокрема ветеранів.",w:"Усі, хто планує або веде бізнес.",h:"Знайдіть найближчий центр або запишіться на консультацію онлайн.",l:"https://business.diia.gov.ua/",s:"business.diia.gov.ua",en:{"t": "Diia.Business centres", "m": "", "d": "Free advice on registration, taxes, business plans, finding finance and grants; events and training for entrepreneurs, including veterans.", "w": "Anyone planning or running a business.", "h": "Find your nearest centre or book an online consultation."}},
+{c:"mentor",a:ALL,t:"Супровід ветеранського бізнесу Superhumans",d:"Індивідуальний супровід у пошуку роботи та запуску бізнесу: підбір експертів, оплачене навчання, допомога з грантовими заявками.",w:"Ветерани, поранені, люди, що повернулися з полону, та члени їхніх родин.",h:"Подайте заявку на сайті.",l:"https://superhumans.com/veteranam/",s:"superhumans.com · громадська організація",en:{"t": "Superhumans veteran business support", "m": "", "d": "One-to-one support for finding work and launching a business: matched experts, paid training, help with grant applications.", "w": "Veterans, the wounded, people returned from captivity and their families.", "h": "Apply on the website."}},
+{c:"mentor",a:["ubd"],t:"Бізнес-школа для ветеранів (IREX і «Дія.Бізнес» Буча)",d:"Двомісячна програма з підприємництва з менторами та зустрічами з експертами, для запуску, масштабування або підготовки бізнесу до грантів. Набори повторюються.",w:"Ветерани Київщини (набір на 40 учасників).",h:"Стежте за набором на сайті організаторів.",l:"https://becity.org.ua/",s:"becity.org.ua",en:{"t": "Business school for veterans (IREX and Diia.Business Bucha)", "m": "", "d": "A two-month entrepreneurship programme with mentors and expert meetings, to launch, scale or prepare a business for grants. Intakes repeat.", "w": "Veterans from Kyiv region (40 places).", "h": "Watch for intake announcements on the organisers’ website."}},
+{c:"mentor",a:["ubd"],t:"Veterans Career Boost (УКУ)",d:"Чотиримісячна програма з 13 модулів професійних і особистих навичок, частина занять у Львові, решта онлайн.",w:"Ветерани; відбір 25 учасників.",h:"Подайте заявку на сайті програми під час набору.",l:"https://lifelonglearning.ucu.edu.ua/certifications/6a2f016876ba9e86abe56b81",s:"ucu.edu.ua",en:{"t": "Veterans Career Boost (UCU)", "m": "", "d": "A four-month programme of 13 modules on professional and personal skills, partly in Lviv and partly online.", "w": "Veterans; 25 participants are selected.", "h": "Apply on the programme’s website during intake."}},
+{c:"mentor",a:ALL,t:"Бізнес-курси Prometheus і Superludi",d:"Онлайн-курси з управління проєктами, маркетингу, фінансів, SMM і стратегії з сертифікатами: «Ветеранське коло» від Prometheus та Future Recovery від Superludi.",w:"УБД (Superludi); ветерани, рідні та родини загиблих із окремих областей (Prometheus).",h:"Подайте заявку на сайті курсу.",l:"https://prometheus.org.ua/prometheus-plus/veteran-circle",s:"prometheus.org.ua",en:{"t": "Prometheus and Superludi business courses", "m": "", "d": "Online courses in project management, marketing, finance, SMM and strategy with certificates: “Veterans’ Circle” by Prometheus and Future Recovery by Superludi.", "w": "Combatants (Superludi); veterans, relatives and families of the fallen from certain regions (Prometheus).", "h": "Apply on the course website."}},
+{c:"law",a:ALL,t:"Безоплатна правнича допомога",m:"0 800 213 103",d:"Консультації, складання документів і представництво в суді: оскарження дій військової частини чи органів влади, оформлення пенсій і виплат, перерахунки, сімейні та спадкові справи.",w:"УБД та особи з інвалідністю внаслідок війни — усі види допомоги, включно із судом; інші військовослужбовці — консультації та документи.",h:"Телефонуйте 0 800 213 103 (будні 8:00–18:00), пишіть боту @LegalAidUkraineBot або приходьте до бюро правничої допомоги з паспортом, ІПН і посвідченням.",l:"https://www.legalaid.gov.ua/",s:"legalaid.gov.ua",en:{"t": "Free legal aid", "m": "0 800 213 103", "d": "Advice, drafting documents and court representation: challenging a military unit or authorities, pensions and payments, recalculations, family and inheritance matters.", "w": "Combatants and people with war-related disabilities get all types of aid including court; other service members get advice and documents.", "h": "Call 0 800 213 103 (weekdays 8:00–18:00), message @LegalAidUkraineBot or visit a legal aid bureau with your passport, tax ID and certificate."}}
+];
+const FOREIGN=[
+{c:"nav",a:["for"],
+ t:"Інтернаціональний легіон: офіційний портал для іноземців",
+ t_en:"International Legion: official portal for foreigners",
+ d:"Офіційний сайт Міноборони для іноземців, які служать або хочуть служити в Силах оборони України: умови контракту, новини, контакти, роз'яснення прав багатьма мовами.",
+ d_en:"The Ministry of Defence's official site for foreigners who serve or want to serve in Ukraine's Defence Forces: contract terms, news, contacts and explanations of rights in many languages.",
+ w:"Іноземці та особи без громадянства, які служать або планують служити за контрактом.",
+ w_en:"Foreign nationals and stateless persons serving, or planning to serve, under contract.",
+ h:"Відкрийте сайт, оберіть мову та розділ про умови служби або подайте заявку онлайн.",
+ h_en:"Open the site, pick your language and read the service terms, or apply online.",
+ l:"https://ildu.mil.gov.ua/",s:"ildu.mil.gov.ua"},
+
+{c:"pay",a:["for"],
+ t:"Грошове забезпечення і права нарівні з українськими військовими",
+ t_en:"Pay and rights equal to Ukrainian service members",
+ d:"Іноземці за контрактом отримують таке саме грошове забезпечення, як українські військові, включно з додатковими виплатами під час воєнного стану, повне речове та продовольче забезпечення і відпустки за загальними правилами. Можливе визнання військового звання, здобутого вдома, та служба на офіцерських посадах (Закон № 4019-IX).",
+ d_en:"Foreigners under contract receive the same pay as Ukrainian service members, including extra martial-law payments, full kit and rations, and leave under the general rules. A rank earned at home can be recognised after verification, and officer posts are open to those with the right education and experience (Law No. 4019-IX).",
+ w:"Іноземці та особи без громадянства, які уклали контракт із ЗСУ, Нацгвардією або Держспецтрансслужбою (зазвичай на 3–5 років).",
+ w_en:"Foreigners and stateless persons with a contract with the Armed Forces, National Guard or State Special Transport Service (usually 3 to 5 years).",
+ h:"Права виникають із дня підписання контракту; питання щодо звання та посади вирішують через командування частини.",
+ h_en:"Rights start on the day the contract is signed; rank and position questions go through your unit's command.",
+ l:"https://mod.gov.ua/en/news/rights-and-social-guarantees-for-foreign-volunteer-service-members",s:"mod.gov.ua"},
+
+{c:"stat",a:["for"],
+ t:"Посвідка на тимчасове проживання для іноземних військових",
+ t_en:"Temporary residence permit for foreign service members",
+ m:"до 10.05.2027",m_en:"by 10 May 2027",
+ d:"Посвідка категорії «04/19» діє весь строк контракту і ще 6 місяців після його завершення. Закон № 16094 (листопад 2026) продовжив строк оформлення до 10 травня 2027 року. До видачі посвідки законність перебування підтверджують військово-обліковий документ, посвідчення військовослужбовця або довідка за формою Міноборони. Після припинення контракту без посвідки є 3 місяці, щоб урегулювати статус.",
+ d_en:"The \"04/19\" permit covers the whole contract plus 6 months after it ends. Law No. 16094 (November 2026) extended the deadline to obtain it to 10 May 2027. Until the permit is issued, your military registration document, service ID or an MoD certificate proves legal stay. If a contract ends and you have no permit, you have 3 months to regularise your status.",
+ w:"Іноземці та особи без громадянства на військовій службі за контрактом.",
+ w_en:"Foreigners and stateless persons serving under a military contract.",
+ h:"Звернутися до ДМС, ДП «Документ» або ЦНАП з оригіналами військово-облікового документа і контракту (та їх засвідченими копіями) і письмовим зобов'язанням частини повідомити ДМС про дострокове розірвання контракту. Частина допомагає організувати оформлення.",
+ h_en:"Apply at the State Migration Service, the \"Document\" state enterprise or an administrative services centre (CNAP) with your original military registration document and contract (plus certified copies) and a written undertaking from your unit to notify the Migration Service if the contract ends early. Your unit helps arrange it.",
+ l:"https://mod.gov.ua/en/news/ukraine-residence-permit-deadline-foreign-soldiers",s:"mod.gov.ua"},
+
+{c:"stat",a:["for"],
+ t:"Імміграція та посвідка на постійне проживання для вас і родини",
+ t_en:"Immigration and permanent residence for you and your family",
+ d:"Служба за контрактом дає законне право на імміграцію і посвідку на постійне проживання; дружина (чоловік) і неповнолітні діти можуть іммігрувати разом із військовим. Уряд у серпні 2026 року схвалив законопроєкт (ще має розглянути Верховна Рада): 6 місяців легального перебування після контракту замість 3, зарахування служби до 5-річного строку проживання, окрема імміграційна квота для тих, хто мав щонайменше 4 місяці бойових завдань або був у полоні, і проїзний документ для тих, хто не може отримати паспорт своєї країни.",
+ d_en:"Contract service gives a lawful right to immigrate and get a permanent residence permit; a spouse and minor children can immigrate with the service member. In August 2026 the government backed a bill (still awaiting parliament) for 6 months of legal stay after a contract instead of 3, counting service toward the 5-year residence requirement, a separate immigration quota for those with at least 4 months of combat duty or who were held captive, and a travel document for those who cannot get a passport from their own country.",
+ w:"Іноземні військовослужбовці за контрактом та члени їхніх сімей; ветерани зі статусом УБД.",
+ w_en:"Foreign contract service members and their families; veterans with combatant (UBD) status.",
+ h:"Подати заяву на дозвіл на імміграцію до ДМС; посвідчення УБД або витяг з Реєстру ветеранів суттєво підсилює підставу.",
+ h_en:"Apply to the State Migration Service for an immigration permit; a UBD certificate or an extract from the War Veterans Register strongly supports the application.",
+ l:"https://www.kmu.gov.ua/en/news/derzhava-posyliuie-zakhyst-prav-inozemtsiv-iaki-zakhyshchaiut-ii-razom-z-ukraintsiamy",s:"kmu.gov.ua"},
+
+{c:"stat",a:["for"],
+ t:"Громадянство України за спрощеною процедурою",
+ t_en:"Ukrainian citizenship through a simplified procedure",
+ d:"Іноземці, які служили в Силах оборони, та їхні сім'ї можуть подати на громадянство за спрощеною процедурою після виконання умов Закону «Про громадянство України». З 16 січня 2026 року діє закон про множинне громадянство: громадяни країн зі списку Кабміну можуть не відмовлятися від свого громадянства (крім громадянства держави-агресора). Указ № 110/2026 оновив перелік документів для іноземних військових.",
+ d_en:"Foreigners who served in the Defence Forces, and their families, can apply for citizenship under a simplified procedure once they meet the conditions of the Law on Citizenship of Ukraine. A multiple-citizenship law has been in force since 16 January 2026: citizens of countries on the Cabinet's list do not have to give up their own citizenship (dual citizenship with an aggressor state is banned). Decree No. 110/2026 updated the documents required from foreign service members.",
+ w:"Іноземні військовослужбовці та ветерани, зокрема зі статусом УБД, і члени їхніх сімей.",
+ w_en:"Foreign service members and veterans, especially those with UBD status, and their families.",
+ h:"Звернутися до територіального органу ДМС; перед поданням перевірити актуальний перелік документів і список країн для множинного громадянства.",
+ h_en:"Apply at a State Migration Service office; check the current document list and the multiple-citizenship country list first.",
+ l:"https://dmsu.gov.ua/",s:"dmsu.gov.ua"},
+
+{c:"nav",a:["for"],
+ t:"Статус учасника бойових дій (УБД) для іноземців",
+ t_en:"Combatant (UBD) status for foreigners",
+ d:"Іноземці отримують статус УБД і пов'язані соціальні гарантії нарівні з громадянами України. Зазвичай статус надається автоматично: частина вносить дані про бойове завдання до Єдиного державного реєстру ветеранів війни протягом 5 днів. Якщо автоматично не вийшло, документи розглядає Міжвідомча комісія (до 30 днів).",
+ d_en:"Foreigners receive UBD status and its social guarantees on the same terms as Ukrainian citizens. Usually it is automatic: your unit enters the combat-task data into the Unified State Register of War Veterans within 5 days. If that does not happen, an Interdepartmental Commission reviews the documents within 30 days.",
+ w:"Іноземці та особи без громадянства, які за контрактом брали участь у бойових діях.",
+ w_en:"Foreigners and stateless persons who took part in combat under contract.",
+ h:"Через командира частини або самостійно через Мінветеранів (чи ЦНАП): копія паспорта з перекладом українською, довідка про РНОКПП (ідентифікаційний код), довідка за формою № 6, а при самостійному поданні ще й витяг про відсутність судимості. Ім'я у військових документах має збігатися з паспортом.",
+ h_en:"Through your unit commander, or yourself via the Ministry for Veterans Affairs (or a CNAP): passport copy with Ukrainian translation, taxpayer number (RNOKPP) certificate, Form No. 6 certificate, and, if applying yourself, a criminal record extract. Your name in military documents must match your passport.",
+ l:"https://mod.gov.ua/news/status-ubd-dlya-inozemcziv-prava-ta-algoritm-otrimannya",s:"mod.gov.ua"},
+
+{c:"pil",a:["for"],
+ t:"Пільги ветеранів для іноземців зі статусом УБД",
+ t_en:"Veteran benefits for foreigners with UBD status",
+ d:"Зі статусом УБД іноземець має ті самі пільги, що й українські ветерани: знижки на комунальні послуги, безоплатний проїзд, податкову пільгу, безоплатні ліки та санаторне лікування, освітні програми, державні програми працевлаштування. Деталі кожної пільги дивіться в інших картках цього сайту.",
+ d_en:"With UBD status a foreigner has the same benefits as Ukrainian veterans: utility discounts, free public transport, the tax credit, free medicines and sanatorium treatment, education programmes and state employment programmes. See the other cards on this site for each benefit.",
+ w:"Іноземці та особи без громадянства зі статусом УБД; для частини пільг потрібне законне проживання в Україні.",
+ w_en:"Foreigners and stateless persons with UBD status; some benefits require legal residence in Ukraine.",
+ h:"Отримайте посвідчення УБД, потім зверніться до фахівця із супроводу ветеранів у громаді або на портал «Ветеран PRO».",
+ h_en:"Get your UBD certificate, then contact a veteran support specialist in your community or the Veteran PRO portal.",
+ l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua"},
+
+{c:"pay",a:["for"],
+ t:"Одноразова допомога родині загиблого іноземного захисника",
+ t_en:"Lump-sum payment to the family of a fallen foreign defender",
+ m:"15 млн грн",m_en:"UAH 15 million",
+ d:"Виплачується, якщо іноземний військовий загинув під час служби, зокрема в полоні. Отримують діти, дружина (чоловік), батьки, онуки (якщо їхні батьки померли раніше), співмешканець за рішенням суду. Не виплачується громадянам росії та білорусі або тим, хто там постійно проживає.",
+ d_en:"Paid if a foreign service member dies in service, including in captivity. Recipients are children, spouse, parents, grandchildren (if their parents died earlier) and a cohabiting partner confirmed by a court. Not paid to citizens or permanent residents of Russia or Belarus.",
+ w:"Члени сім'ї загиблого іноземного військовослужбовця ЗСУ або Нацгвардії.",
+ w_en:"Family members of a foreign service member of the Armed Forces or National Guard who died in service.",
+ h:"Подати документи в Україні (особисто або через представника за довіреністю) до ТЦК та СП (ЗСУ) або до військової частини (НГУ) протягом 3 років. Потрібні РНОКПП і рахунок у державному банку України; іноземні документи — з засвідченим перекладом.",
+ h_en:"Submit documents in Ukraine (in person or through a representative with power of attorney) to the Territorial Recruitment Centre (Armed Forces) or the unit (National Guard) within 3 years. You need a Ukrainian taxpayer number and an account at a Ukrainian state bank; foreign documents need certified translations.",
+ l:"https://legalaid.wiki/index.php/Lump-sum_death_benefit_for_families_and_parents_of_foreign_service_members",s:"legalaid.wiki"},
+
+{c:"med",a:["for"],
+ t:"Лікування, реабілітація і протезування",
+ t_en:"Treatment, rehabilitation and prosthetics",
+ d:"Під час служби військові отримують медичну допомогу у військовій системі. Після служби зі статусом УБД чи інвалідності внаслідок війни доступні безоплатна реабілітація, протезування та допоміжні засоби за державні кошти. Superhumans Center надає протезування, реконструктивну хірургію та психологічну допомогу, а також консультує щодо роботи і бізнесу.",
+ d_en:"During service, members receive care in the military medical system. After service, UBD or war-disability status gives free rehabilitation, prosthetics and assistive devices at state expense. Superhumans Center provides prosthetics, reconstructive surgery and psychological support, and also advises on jobs and starting a business.",
+ w:"Іноземні військові та ветерани, поранені під час служби.",
+ w_en:"Foreign service members and veterans injured in service.",
+ h:"Через військово-медичну систему або сімейного лікаря (з посвідкою); до Superhumans — заявка на сайті центру.",
+ h_en:"Through the military medical system or a family doctor (with a residence permit); apply to Superhumans on its website.",
+ l:"https://superhumans.com/veteranam/",s:"superhumans.com"},
+
+{c:"med",a:["for"],
+ t:"R.T. Weatherman Foundation: медична евакуація за кордон",
+ t_en:"R.T. Weatherman Foundation: medical evacuation abroad",
+ d:"Американський фонд організовує й оплачує евакуацію поранених іноземних (і українських) військових на лікування до Європи, зокрема до військового госпіталю США в Ландштулі (Німеччина), і допомагає з документами для виїзду.",
+ d_en:"A US foundation that arranges and pays for evacuating wounded foreign (and Ukrainian) service members to Europe for treatment, including the US military hospital in Landstuhl, Germany, and helps with exit paperwork.",
+ w:"Поранені військові, які легально служать у Силах оборони України.",
+ w_en:"Wounded service members legally serving in Ukraine's Defence Forces.",
+ h:"Зв'язатися з фондом напряму через його офіційні канали.",
+ h_en:"Contact the foundation directly through its official channels.",
+ l:"https://www.ukrinform.net/rubric-society/3884364-the-rt-weatherman-foundation-will-never-leave-ukraine-behind.html",s:"ukrinform.net"},
+
+{c:"law",a:["for"],
+ t:"Безоплатна правнича допомога",
+ t_en:"Free legal aid",
+ m:"0 800 213 103",
+ d:"Державна система безоплатної правничої допомоги консультує військових, ветеранів та іноземців: статус, документи, виплати, посвідки. Ресурс legalaid.wiki має матеріали англійською, французькою, польською та іспанською.",
+ d_en:"Ukraine's state free legal aid system advises service members, veterans and foreigners on status, documents, payments and residence permits. legalaid.wiki has guidance in English, French, Polish and Spanish.",
+ w:"Військовослужбовці, ветерани, іноземці та особи без громадянства.",
+ w_en:"Service members, veterans, foreigners and stateless persons.",
+ h:"Подзвонити на безкоштовну лінію 0 800 213 103 або звернутися до найближчого бюро правничої допомоги.",
+ h_en:"Call the free line 0 800 213 103 or visit the nearest legal aid bureau.",
+ l:"https://legalaid.gov.ua/legal-aid-for-veterans/",s:"legalaid.gov.ua"},
+
+{c:"grant",a:["for"],
+ t:"Власний бізнес в Україні для іноземного ветерана",
+ t_en:"Starting a business in Ukraine as a foreign veteran",
+ d:"З посвідкою на проживання і РНОКПП іноземець може зареєструватися як ФОП або заснувати компанію. Зі статусом УБД можна отримати статус суб'єкта ветеранського підприємництва і подаватися на ветеранські гранти: «Варто» Українського ветеранського фонду (500 тис.–1,5 млн грн), компенсацію витрат до 20 000 грн, державний грант до 1 млн грн. Правила не виключають іноземців прямо, але окремо їх не згадують, тож уточнюйте умови перед поданням.",
+ d_en:"With a residence permit and a taxpayer number, a foreigner can register as a sole proprietor (FOP) or set up a company. With UBD status you can get veteran-business status and apply for veteran grants: the Ukrainian Veterans Fund's \"Varto\" grants (UAH 500,000 to 1.5 million), expense compensation up to UAH 20,000, and state grants up to UAH 1 million. The rules do not explicitly exclude or mention foreigners, so confirm eligibility before applying.",
+ m:"до 1,5 млн грн",m_en:"up to UAH 1.5 million",
+ w:"Іноземні ветерани зі статусом УБД, посвідкою на проживання та зареєстрованим бізнесом.",
+ w_en:"Foreign veterans with UBD status, a residence permit and a registered business.",
+ h:"Зареєструвати ФОП (через «Дію» або ЦНАП), отримати статус ветеранського бізнесу, стежити за конкурсами на сайті фонду.",
+ h_en:"Register a sole proprietorship (via Diia or a CNAP), get veteran-business status, and watch for calls on the fund's website.",
+ l:"https://veteranfund.com.ua/projects/",s:"veteranfund.com.ua"},
+
+{c:"job",a:["for"],
+ t:"Робота і навчання після служби",
+ t_en:"Jobs and training after service",
+ d:"Іноземні ветерани з посвідкою можуть працювати в Україні, а зі статусом УБД — брати участь у ветеранських програмах навчання й працевлаштування: платформа «Освіта для ветеранів», безкоштовні IT-курси (Mate Academy з уроками англійської, Brave IT), робітничі професії «Твоя зміна» від KSE, програма «Ветеран.Робота».",
+ d_en:"Foreign veterans with a residence permit can work in Ukraine, and with UBD status can join veteran training and employment programmes: the Education for Veterans platform, free IT courses (Mate Academy with English lessons, Brave IT), KSE's \"Your Shift\" trades programme and the Veteran.Robota state programme.",
+ w:"Іноземні ветерани з законним проживанням; для більшості програм потрібен статус УБД і знання української.",
+ w_en:"Foreign veterans with legal residence; most programmes need UBD status and some Ukrainian.",
+ h:"Оберіть програму на платформі «Освіта для ветеранів» і подайте заявку на сайті організатора.",
+ h_en:"Pick a programme on the Education for Veterans platform and apply on the organiser's site.",
+ l:"https://osvitaveteraniv.gov.ua/",s:"osvitaveteraniv.gov.ua"},
+
+{c:"nav",a:["for"],
+ t:"Підтримка у вашій країні: що варто знати",
+ t_en:"Support in your home country: what to know",
+ d:"Служба в армії іншої держави зазвичай не дає права на ветеранські пільги вашої країни (наприклад, VA у США). У деяких країнах служба в іноземній армії обмежена законом, тож перед поверненням перевірте правила своєї країни. Збережіть контракт, довідку за формою № 6, посвідчення УБД та медичні документи: вони знадобляться для страхування, лікування та юридичних питань вдома.",
+ d_en:"Service in another country's military usually does not qualify you for your own country's veteran benefits (for example, the US VA). Some countries restrict service in foreign armed forces by law, so check your country's rules before returning. Keep your contract, Form No. 6 certificate, UBD certificate and medical records: you will need them for insurance, treatment and legal questions at home.",
+ w:"Усі іноземні захисники, які повертаються додому.",
+ w_en:"All foreign defenders returning home.",
+ h:"Проконсультуйтеся з посольством своєї країни та юристом; багатомовні роз'яснення є на legalaid.wiki.",
+ h_en:"Talk to your country's embassy and a lawyer; multilingual guidance is on legalaid.wiki.",
+ l:"https://legalaid.wiki/",s:"legalaid.wiki"}
+];
+for(const x of FOREIGN){x.en={t:x.t_en,d:x.d_en,w:x.w_en,h:x.h_en,m:x.m_en||x.m};D.push(x)}
+const FAMILY_SERVING_DATA=[
+ {
+  "c": "pay",
+  "a": [
+   "srv"
+  ],
+  "t": "Нова система бойових виплат",
+  "t_en": "New combat payment system",
+  "d": "З 1 червня 2026 року до грошового забезпечення додаються: 100 000 грн/міс за участь у бойових діях, 50 000 грн — на командних пунктах, 30 000 грн — за спеціальні завдання, 10 000 грн — тиловим військовим (мінімум близько 30 000 грн разом з окладом). Зональні виплати: 170 000 грн до взводного опорного пункту, 70 000 грн до ротного. Штурмові — 20 000 або 40 000 грн за день. Бойові виплати обмежено 460 000 грн на місяць; поза лімітом — 100 000 грн за полоненого та 15 000 грн за підтверджений результат у ближньому бою.",
+  "d_en": "From 1 June 2026, on top of base pay: UAH 100,000/month for combat participation, 50,000 at command posts, 30,000 for special tasks, 10,000 for rear personnel (about 30,000 minimum together with base pay). Zonal payments: 170,000 up to a platoon strongpoint, 70,000 up to a company strongpoint. Assault payments: UAH 20,000 or 40,000 per day. Combat payments are capped at UAH 460,000/month; outside the cap: UAH 100,000 per captured enemy soldier and 15,000 per verified close-combat result.",
+  "w": "Усі військовослужбовці Сил оборони незалежно від виду контракту; розмір залежить від завдань і днів у зоні.",
+  "w_en": "All Defence Forces personnel regardless of contract type; the amount depends on tasks and days in the zone.",
+  "h": "Нараховує військова частина за наказом командира на підставі бойових наказів і журналів; накази — до 5 числа за попередній місяць. Питання — гаряча лінія Міноборони 1512.",
+  "h_en": "Your unit accrues it by commander's order based on combat orders and logs; orders are issued by the 5th for the previous month. Questions: MoD hotline 1512.",
+  "m": "10 000–170 000 грн/міс; до 460 000 грн",
+  "m_en": "UAH 10,000–170,000/month; cap UAH 460,000",
+  "l": "https://www.kmu.gov.ua/news/transformatsiia-syl-oborony-iak-pratsiuvatyme-nova-systema-boiovykh-vyplat",
+  "s": "kmu.gov.ua · постанова КМУ № 768"
+ },
+ {
+  "c": "nav",
+  "a": [
+   "srv"
+  ],
+  "t": "Нові контракти з чіткими строками служби",
+  "t_en": "New contracts with fixed terms of service",
+  "d": "Контракти на 10 місяців (для тих, хто вже служить у бойових підрозділах), 14 місяців (для цивільних і резервістів, які вперше йдуть на бойові посади), від 6 місяців (для ветеранів, що повертаються) і 24 місяці (небойові посади). Після завершення — гарантоване право на звільнення, не прив'язане до воєнного стану, і відстрочка від призову щонайменше на 6 місяців.",
+  "d_en": "Contracts of 10 months (for those already serving in combat units), 14 months (civilians and reservists entering combat posts for the first time), from 6 months (returning veterans) and 24 months (non-combat posts). When the contract ends: a guaranteed right to discharge not tied to martial law, plus a deferral from call-up of at least 6 months.",
+  "w": "Чинні військовослужбовці, резервісти, цивільні та ветерани, які хочуть повернутися до служби.",
+  "w_en": "Serving personnel, reservists, civilians and veterans who want to return to service.",
+  "h": "Повні умови — на army.gov.ua; консультації — гаряча лінія Міноборони 1512 або кадровий орган частини.",
+  "h_en": "Full terms on army.gov.ua; advice from the MoD hotline 1512 or your unit's personnel office.",
+  "l": "https://mod.gov.ua/explanation/kontrakti-i-viplati-shho-zminyuye-reforma-sil-oboroni",
+  "s": "mod.gov.ua"
+ },
+ {
+  "c": "pay",
+  "a": [
+   "srv"
+  ],
+  "t": "Виплати під час лікування після поранення",
+  "t_en": "Payments during treatment after injury",
+  "d": "Під час стаціонарного лікування (в Україні чи за кордоном) зберігається оклад і нараховується додаткова винагорода 100 000 грн на місяць. У відпустці для лікування виплата триває лише при тяжкому пораненні за висновком ВЛК. Понад 4 місяці — потрібен висновок ВЛК про продовження лікування (до 12 місяців поспіль). Додатково двічі на рік — допомога на оздоровлення та матеріальна допомога в розмірі місячного окладу.",
+  "d_en": "During inpatient treatment (in Ukraine or abroad) base pay continues plus an extra UAH 100,000 per month. During treatment leave it continues only for a severe injury confirmed by the military medical commission (VLK). Beyond 4 months a VLK conclusion on continued treatment is needed (up to 12 months in a row). Also twice a year: a health-recovery allowance and material aid, each equal to one month's base pay.",
+  "w": "Військовослужбовці, поранені під час захисту Батьківщини.",
+  "w_en": "Servicemembers wounded while defending Ukraine.",
+  "h": "Отримайте в командира довідку про обставини травми (додаток 5) і подайте її разом з довідкою з лікарні до своєї частини.",
+  "h_en": "Get a certificate on the circumstances of injury (Annex 5) from your commander and submit it with the hospital notice to your unit.",
+  "m": "100 000 грн/міс",
+  "m_en": "UAH 100,000/month",
+  "l": "https://www.kmu.gov.ua/news/minoborony-100-000-hryven-na-chas-likuvannia-shcho-varto-znaty-pro-vyplaty-poranenym-viiskovym",
+  "s": "kmu.gov.ua · Міноборони"
+ },
+ {
+  "c": "pay",
+  "a": [
+   "srv",
+   "inv"
+  ],
+  "t": "Одноразова допомога при встановленні інвалідності військовослужбовцю",
+  "t_en": "One-time payment when a servicemember is granted disability",
+  "d": "У 2026 році при інвалідності, пов'язаній із захистом Батьківщини: I група — 1 331 200 грн, II — 998 400 грн, III — 832 000 грн. Якщо інвалідність пов'язана зі службою, але не з бойовими діями, суми менші. При втраті працездатності без групи — відсоток від 232 960 грн (для контрактників і мобілізованих). У разі посилення групи доплачують різницю.",
+  "d_en": "In 2026, for disability linked to defending Ukraine: Group I UAH 1,331,200, Group II 998,400, Group III 832,000. Disability linked to service but not combat gets lower amounts. Partial loss of working capacity without a group: a percentage of UAH 232,960 (contract and mobilised personnel). If the group is later raised, the difference is paid.",
+  "w": "Військовослужбовці та звільнені зі служби, яким встановлено інвалідність або втрату працездатності внаслідок служби.",
+  "w_en": "Serving and discharged personnel with disability or loss of working capacity resulting from service.",
+  "h": "Чинні військові — через військову частину; звільнені — через ТЦК та СП. Потрібне рішення експертної команди з оцінювання повсякденного функціонування.",
+  "h_en": "Serving personnel apply via their unit; discharged personnel via the TCC & SP. A decision of the daily-functioning expert team is required.",
+  "m": "до 1 331 200 грн",
+  "m_en": "up to UAH 1,331,200",
+  "l": "https://www.kmu.gov.ua/news/vyplaty-viiskovosluzhbovtsiam-pry-vstanovlenni-invalidnosti-u-2026-rotsi",
+  "s": "kmu.gov.ua · постанова КМУ № 975"
+ },
+ {
+  "c": "pil",
+  "a": [
+   "srv"
+  ],
+  "t": "Кредитні канікули для захисників і їхнього подружжя",
+  "t_en": "Credit holidays for defenders and their spouses",
+  "d": "Під час служби банки та інші кредитори не можуть нараховувати відсотки, пеню чи штрафи за кредитами. Не поширюється на іпотеку (купівлю житла), автокредити та деякі кредити на енергообладнання з компенсацією відсотків.",
+  "d_en": "During service, banks and other lenders may not charge interest, penalties or fines on loans. Does not cover mortgages (home purchase), car loans or some energy-equipment loans whose interest is already subsidised.",
+  "w": "Мобілізовані та резервісти — з першого дня служби; контрактники — якщо брали участь у бойових діях хоч один день; їхні чоловіки/дружини.",
+  "w_en": "Mobilised personnel and reservists from day one of service; contract personnel who took part in combat for at least one day; their spouses.",
+  "h": "Подайте кредитору військовий квиток, довідку форми 5, витяг із наказу (для контрактників — також довідку форми 12 про участь у бойових діях), а для подружжя — свідоцтво про шлюб.",
+  "h_en": "Give your lender your military ID, Form 5 certificate, an appointment order extract (contract personnel also need Form 12 on combat participation) and, for a spouse, the marriage certificate.",
+  "l": "https://www.kmu.gov.ua/news/kredytni-kanikuly-dlia-zakhysnykiv-khto-maie-pravo-ne-platyty-vidsotky-ta-shtrafy",
+  "s": "kmu.gov.ua · ч. 15 ст. 14 Закону № 2011-XII"
+ },
+ {
+  "c": "pil",
+  "a": [
+   "srv"
+  ],
+  "t": "Звільнення мобілізованих ФОП від податків",
+  "t_en": "Tax exemption for mobilised sole proprietors (FOP)",
+  "d": "На весь час служби ФОП не сплачує єдиний податок, ПДФО, військовий збір і ЄСВ (якщо немає найманих працівників) та не подає звітність. Штрафи й пеню за цей період скасовують; ФОП, виключених з реєстру платників єдиного податку, поновлюють. Звіти можна подати протягом 150 днів, а сплатити — 180 днів після демобілізації без штрафів.",
+  "d_en": "For the whole period of service a FOP pays no single tax, personal income tax, military levy or social contribution (ESV, if there are no employees) and files no reports. Fines and penalties for that period are cancelled; FOPs struck off the single-tax register are reinstated. Reports can be filed within 150 days and payments made within 180 days of demobilisation without penalty.",
+  "w": "ФОП, мобілізовані або які уклали контракт (з 24.02.2022).",
+  "w_en": "Sole proprietors who were mobilised or signed a contract (since 24 Feb 2022).",
+  "h": "Діє автоматично, якщо дані про мобілізацію є в реєстрі «Оберіг»; інакше подайте заяву з копіями документів до своєї податкової.",
+  "h_en": "Applies automatically if your mobilisation is in the Oberih register; otherwise apply to your tax office with copies of documents.",
+  "l": "https://www.kmu.gov.ua/news/mobilizovani-fop-na-chas-sluzhby-zvilneni-vid-splaty-podatkiv-iak-skorystatysia-novymy-normamy",
+  "s": "kmu.gov.ua · ДПС"
+ },
+ {
+  "c": "home",
+  "a": [
+   "srv"
+  ],
+  "t": "Компенсація за піднайом житла",
+  "t_en": "Rent compensation",
+  "d": "У 2026 році: Київ — 4 560 грн, обласні центри — 3 420 грн, інші населені пункти — 2 280 грн на місяць. Для сімей із трьох і більше осіб — у 1,5 раза більше.",
+  "d_en": "In 2026: Kyiv UAH 4,560, oblast centres 3,420, other towns 2,280 per month. Families of three or more get 1.5 times these amounts.",
+  "w": "Офіцери, контрактники-рядові, сержанти й старшини та курсанти, які мають сім'ю, орендують житло за місцем служби і не мають там власного.",
+  "w_en": "Officers, contract privates, sergeants and petty officers, and cadets with families who rent at their duty station and own no housing there.",
+  "h": "Зверніться до житлової або фінансової служби своєї частини (постанова КМУ № 450, інструкція Міноборони № 380).",
+  "h_en": "Apply to your unit's housing or finance office (CMU Resolution No. 450, MoD Instruction No. 380).",
+  "m": "2 280–4 560 грн/міс",
+  "m_en": "UAH 2,280–4,560/month",
+  "l": "https://mod.gov.ua/news/minoboroni-viznachilo-rozmir-kompensacziyi-za-pidnajom-zhitla-v-2026-roczi",
+  "s": "mod.gov.ua"
+ },
+ {
+  "c": "job",
+  "a": [
+   "srv"
+  ],
+  "t": "Трудові гарантії для членів сімей військових",
+  "t_en": "Employment guarantees for military family members",
+  "d": "Члени сімей військовослужбовців мають переважне право на працевлаштування та залишення на роботі при скороченні; лікарняні оплачують у розмірі 100% середньої зарплати незалежно від стажу. Подружжю, яке звільняється у зв'язку з переведенням військового, виплачують допомогу в розмірі середньомісячної зарплати. Місцеві ради першочергово надають місця в садочках дітям військових.",
+  "d_en": "Military family members have priority in hiring and in keeping their job during layoffs; sick leave is paid at 100% of average pay regardless of insurance record. A spouse who quits because the servicemember was transferred receives a lump sum equal to average monthly pay. Local councils give military children priority kindergarten places.",
+  "w": "Члени сімей військовослужбовців.",
+  "w_en": "Family members of servicemembers.",
+  "h": "Повідомте роботодавця про статус і подайте довідку з військової частини (ТЦК) про проходження служби членом сім'ї. Порушення — до Держпраці або безоплатної правничої допомоги 0 800 213 103.",
+  "h_en": "Tell your employer and provide a certificate from the unit (or TCC) confirming your family member's service. Violations: report to the State Labour Service or call free legal aid 0 800 213 103.",
+  "l": "https://zakon.rada.gov.ua/laws/show/2011-12",
+  "s": "zakon.rada.gov.ua · ст. 18 Закону № 2011-XII"
+ },
+ {
+  "c": "edu",
+  "a": [
+   "srv"
+  ],
+  "t": "Пріоритет для дітей військових у садочках, школах і таборах",
+  "t_en": "Priority for military children in kindergartens, schools and camps",
+  "d": "Діти військовослужбовців отримують місця в закладах дошкільної та загальної середньої освіти й у літніх таборах за місцем проживання в першочерговому порядку. Діти військових із вислугою понад 20 років мають пільги при вступі до військових ліцеїв.",
+  "d_en": "Servicemembers' children get priority places in kindergartens, schools and summer camps near home. Children of personnel with 20+ years of service have admission preferences at military lyceums.",
+  "w": "Діти військовослужбовців.",
+  "w_en": "Children of servicemembers.",
+  "h": "Подайте до закладу освіти або управління освіти громади довідку з військової частини про службу одного з батьків.",
+  "h_en": "Give the school or local education department a certificate from the unit confirming a parent's service.",
+  "l": "https://mod.gov.ua/news/osvitni-pilgi-dlya-vijskovosluzhbovcziv-ta-yihnih-rodin-u-2026-roczi-shho-treba-znati",
+  "s": "mod.gov.ua"
+ },
+ {
+  "c": "pay",
+  "a": [
+   "fam",
+   "srv"
+  ],
+  "t": "Грошове забезпечення родинам полонених і зниклих безвісти",
+  "t_en": "Pay for families of POWs and missing servicemembers",
+  "d": "Поки військовий у полоні або зник безвісти, грошове забезпечення (включно з додатковою винагородою 100 000 грн) продовжують нараховувати. Якщо є особисте розпорядження військового — кошти отримують зазначені в ньому особи. Без розпорядження: подружжя, діти та батьки отримують порівну до 50%, решта зберігається на рахунку військового. З вересня 2026 року Міноборони заборонило передчасно припиняти ці виплати.",
+  "d_en": "While a servicemember is captive or missing, their pay (including the UAH 100,000 extra reward) keeps being accrued. If the servicemember left a personal written instruction, the people named in it receive the money. Without one, spouse, children and parents share up to 50% equally; the rest is held in the servicemember's account. Since September 2026 the MoD has prohibited stopping these payments prematurely.",
+  "w": "Члени сім'ї військовослужбовця, захопленого в полон, інтернованого або зниклого безвісти.",
+  "w_en": "Family members of a servicemember who is captured, interned or missing.",
+  "h": "Подайте заяву командиру частини (фінслужбі) або через ТЦК та СП: паспорт, ІПН, свідоцтво про шлюб/народження, документ про статус, IBAN на ваше ім'я. Частина ухвалює рішення протягом 15 днів.",
+  "h_en": "Apply to the unit commander (finance office) or via the TCC & SP with passport, tax ID, marriage/birth certificate, status document and an IBAN in your own name. The unit decides within 15 days.",
+  "m": "до 50% забезпечення + 100 000 грн",
+  "m_en": "up to 50% of pay + UAH 100,000",
+  "l": "https://mod.gov.ua/news/minoborony-usuvaie-praktyku-peredchasnoho-prypynennia-vyplat-rodynam-znyklykh-bezvisty",
+  "s": "mod.gov.ua · постанова КМУ № 449"
+ },
+ {
+  "c": "nav",
+  "a": [
+   "fam",
+   "srv"
+  ],
+  "t": "Що робити, якщо рідний потрапив у полон або зник безвісти",
+  "t_en": "What to do if a relative is captured or missing",
+  "d": "Покроковий алгоритм: заява до поліції (102) і здача ДНК-зразка; реєстрація в особистому кабінеті Координаційного штабу; звернення до Об'єднаного центру СБУ ((044) 321-11-21, (098) 321-11-21) та Національного інформаційного бюро (16-48); запит до МКЧХ. Не публікуйте фото у формі, місце чи номер частини — це може зашкодити полоненому.",
+  "d_en": "Step by step: report to the police (102) and give a DNA sample; register in the Coordination Headquarters' personal cabinet; contact the SBU Joint Centre ((044) 321-11-21, (098) 321-11-21) and the National Information Bureau (16-48); file a request with the ICRC. Do not publish photos in uniform, location or unit number, as this can harm a captive.",
+  "w": "Рідні військовослужбовців, які потрапили в полон або зникли безвісти.",
+  "w_en": "Relatives of servicemembers who are captured or missing.",
+  "h": "Зареєструйтеся на cabinet.koordshtab.gov.ua через «Дія.Підпис», BankID або КЕП і стежте за статусом звернення.",
+  "h_en": "Register at cabinet.koordshtab.gov.ua with Diia.Signature, BankID or a qualified e-signature and track your case there.",
+  "m": "16-48",
+  "m_en": "16-48",
+  "l": "https://www.kmu.gov.ua/news/minoborony-iak-diiaty-rodyni-iakshcho-viiskovyi-potrapyv-u-polon",
+  "s": "kmu.gov.ua · Координаційний штаб"
+ },
+ {
+  "c": "edu",
+  "a": [
+   "fam",
+   "rod",
+   "ubd",
+   "inv"
+  ],
+  "t": "Компенсація контрактного навчання для дітей ветеранів і загиблих",
+  "t_en": "Tuition compensation for children of veterans and the fallen",
+  "d": "Держава один раз оплачує рік навчання за контрактом у закладі фахової передвищої або вищої освіти (2024/25, 2025/26 або 2026/27 навчальний рік). Якщо студент уже заплатив, заклад повертає кошти. Окремо діти загиблих або зниклих безвісти захисників можуть вступити поза конкурсом на бюджет протягом трьох років після школи.",
+  "d_en": "The state pays once for one year of contract tuition at a professional pre-higher or higher education institution (2024/25, 2025/26 or 2026/27 academic year). If the student has already paid, the institution refunds the money. Separately, children of fallen or missing defenders can enter state-funded places outside the competition within three years of finishing school.",
+  "w": "Діти загиблих (померлих) захисників, УБД, осіб з інвалідністю внаслідок війни, зниклих безвісти та полонених ветеранів.",
+  "w_en": "Children of fallen (deceased) defenders, combat veterans, people disabled by the war, and of veterans missing or held captive.",
+  "h": "Подайте документи про статус у свій заклад освіти; він внесе дані до ЄДЕБО за 3 робочі дні, а ви підтвердите довідку в «Дії» протягом 20 днів.",
+  "h_en": "Give your institution documents proving your status; it enters them in the EDEBO database within 3 working days, and you confirm the certificate in Diia within 20 days.",
+  "l": "https://www.kmu.gov.ua/news/dity-veteraniv-zmozhut-otrymaty-kompensatsiiu-vartosti-navchannia-za-kontraktom-u-20262027-rotsi-rishennia-uriadu",
+  "s": "kmu.gov.ua · постанова КМУ № 318"
+ },
+ {
+  "c": "nav",
+  "a": [
+   "fam"
+  ],
+  "t": "Відстрочка для рідних загиблих і зниклих безвісти",
+  "t_en": "Call-up deferral for relatives of the fallen and missing",
+  "d": "Закон про мобілізацію передбачає відстрочку для осіб, чиї близькі родичі (чоловік/дружина, діти, батьки, брати/сестри) загинули або зникли безвісти під час захисту України. Більшість відстрочок у «Резерв+» тепер продовжуються автоматично.",
+  "d_en": "The mobilisation law provides a deferral for people whose close relatives (spouse, children, parents, siblings) died or went missing defending Ukraine. Most deferrals in the Reserve+ app are now extended automatically.",
+  "w": "Близькі родичі загиблих (померлих) або зниклих безвісти захисників.",
+  "w_en": "Close relatives of fallen (deceased) or missing defenders.",
+  "h": "Оформіть у застосунку «Резерв+» або подайте документи до ЦНАП чи ТЦК та СП. Перевірте точні умови перед поданням.",
+  "h_en": "Apply in the Reserve+ app or submit documents at an administrative services centre (TsNAP) or the TCC & SP. Check the exact conditions before applying.",
+  "l": "https://www.kmu.gov.ua/news/u-rezerv-ziavyvsia-novyi-typ-vidstrochky-khto-mozhe-skorystatysia",
+  "s": "kmu.gov.ua · ст. 23 Закону «Про мобілізаційну підготовку та мобілізацію»"
+ }
+];
+for(const x of FAMILY_SERVING_DATA){x.en={t:x.t_en,d:x.d_en,w:x.w_en,h:x.h_en,m:x.m_en||x.m};D.push(x)}
+{const add=["Безоплатна психологічна допомога від Мінветеранів","Lifeline Ukraine — лінія психологічної підтримки","Безоплатна правнича допомога","Пільгова іпотека «єОселя»","Мікрогрант «Власна справа»","Грант для ветеранів і членів їхніх сімей","Мікрогранти Kyiv Military Hub (Київ)"];
+for(const x of D)if(add.includes(x.t)&&!x.a.includes("srv"))x.a=[...x.a,"srv"];}
+const DISC=[
+{c:"disc",a:["ubd","inv"],t:"Застосунок «Захист+»: знижки та кешбек для ветеранів",t_en:"“Zakhyst+” app: discounts and cashback for veterans",
+d:"Мобільний застосунок, що збирає знижки, кешбек і спецумови від бізнесів-партнерів. Пільга підтверджується QR-кодом у застосунку; є мапа закладів «Тут шанують ветеранів», сповіщення про нові пропозиції та контакти правової й психологічної допомоги.",
+d_en:"A mobile app that gathers discounts, cashback and special terms from partner businesses. The benefit is confirmed with a QR code in the app; there is a map of “Veterans are honoured here” venues, alerts about new offers and contacts for legal and psychological help.",
+w:"Ветерани та ветеранки, які підтвердили статус через «Дію».",w_en:"Veterans who confirm their status through Diia.",
+h:"Завантажте «Захист+» з App Store або Google Play, підтвердьте статус через «Дію» та оберіть своє місто.",h_en:"Download Zakhyst+ from the App Store or Google Play, confirm your status via Diia and choose your city.",
+l:"https://play.google.com/store/apps/details?id=ua.veteranplus.app",s:"Google Play · App Store"},
+{c:"disc",a:["ubd","inv","rod","srv"],t:"Платформа «Veteranam»: каталог знижок",t_en:"“Veteranam” platform: discount directory",
+d:"Агрегатор знижок від бізнесу: медицина, магазини, житло, відпочинок, послуги. Для кожної пропозиції вказано розмір знижки, на що вона діє, онлайн чи офлайн і як її отримати; можна поскаржитися, якщо заклад не надав знижку.",
+d_en:"A directory of business discounts: medicine, shops, housing, leisure and services. Each offer shows the discount, what it covers, online or in store and how to get it; you can report a business that refuses the discount.",
+w:"Ветерани, військовослужбовці та члени їхніх родин.",w_en:"Veterans, serving personnel and their families.",
+h:"Оберіть пропозицію на сайті та покажіть у закладі посвідчення ветерана, військовий квиток із відміткою або посвідчення УБД.",h_en:"Pick an offer on the site and show your veteran ID, military ID with a service mark or combatant certificate at the business.",
+l:"https://veteranam.info/",s:"veteranam.info · громадська ініціатива"},
+{c:"disc",a:["srv","rod"],t:"«Плюси» в застосунку «Армія+»",t_en:"“Plusy” in the Army+ app",
+d:"Програма знижок і спецпропозицій Міноборони від партнерів у кількох категоріях: АЗС (Укрнафта, WOG, Автотранс, Параллель), їжа та кава, потяги Укрзалізниці, спорядження (Укрармор, BGN Armo), онлайн-магазини (Rozetka, «Наш Формат»), доставка. Умови та строки акцій змінюються.",
+d_en:"The Ministry of Defence’s discount and special-offer programme with partners in several categories: fuel stations (Ukrnafta, WOG, Avtotrans, Parallel), food and coffee, Ukrzaliznytsia trains, gear (Ukrarmor, BGN Armo), online shops (Rozetka, Nash Format) and delivery. Offers and dates change.",
+w:"Військовослужбовці з верифікованим Army ID; частиною пропозицій можуть користуватися родини.",w_en:"Service members with a verified Army ID; some offers can be shared with family.",
+h:"Відкрийте розділ «Плюси» в «Армія+», покажіть Army ID або QR-код на касі чи замовте онлайн у партнера.",h_en:"Open the Plusy section in Army+, show your Army ID or QR code at the till, or order online from a partner.",
+l:"https://mod.gov.ua/news/do-dnya-zbrojnih-sil-ukrayini-v-armiya-shhe-bilshe-plyusiv-dlya-vijskovih",s:"mod.gov.ua"},
+{c:"disc",a:["srv"],t:"Сільпо: 10% для військових",t_en:"Silpo: 10% off for service members",m:"−10%, до 3 000 грн/міс.",m_en:"10% off, up to UAH 3,000/month",
+d:"Знижка 10% у супермаркетах «Сільпо» по всій Україні (крім Le Silpo) через «Плюси» в «Армія+». Не діє на акційні товари, алкоголь, тютюн та онлайн-замовлення.",
+d_en:"10% off at Silpo supermarkets across Ukraine (except Le Silpo) through Plusy in Army+. Not valid on promotional items, alcohol, tobacco or online orders.",
+w:"Військовослужбовці з застосунком «Армія+».",w_en:"Service members using the Army+ app.",
+h:"Згенеруйте QR-код в «Армія+» і дайте відсканувати на касі до оплати; код можна використовувати кілька разів на місяць.",h_en:"Generate a QR code in Army+ and have it scanned at the till before paying; it can be used several times a month.",
+l:"https://armyinform.com.ua/2026/01/29/vijskovi-cherez-armiyi-otrymayut-10-znyzhky-v-supermarketah-silpo/",s:"armyinform.com.ua"},
+{c:"disc",a:["srv","rod"],t:"Укрпошта: знижки на доставку для військових",t_en:"Ukrposhta: delivery discounts for service members",m:"до −25%",m_en:"up to 25% off",
+d:"До 25% знижки на пріоритетну доставку по Україні та міжнародні відправлення; посилки до 30 кг у прифронтові області — від 1–6 грн. 9 штрихкодів на місяць; знижками можна поділитися з родиною.",
+d_en:"Up to 25% off Priority domestic and international delivery; parcels up to 30 kg to frontline regions from UAH 1–6. 9 barcodes a month; discounts can be shared with family.",
+w:"Військовослужбовці з «Армія+» та їхні родини.",w_en:"Service members with Army+ and their families.",
+h:"Згенеруйте штрихкод у розділі «Плюси» в «Армія+» і покажіть його у відділенні Укрпошти.",h_en:"Generate a barcode in Plusy in Army+ and show it at a Ukrposhta branch.",
+l:"https://mod.gov.ua/news/ukrposhta-doluchylasia-do-prohramy-pliusy-dostavka-odyn-iz-naibilshykh-zapytiv-viiskovykh",s:"mod.gov.ua"},
+{c:"disc",a:["ubd","srv"],t:"«Львівський бізнес — ветеранам»",t_en:"“Lviv business for veterans”",
+d:"Понад 150 закладів Львова дають знижки або бонуси: ресторани й кав'ярні (Kredens, «Світ кави», «Цукерня»), «Планета кіно», Органний зал, спортклуби SportLife, Jysk, медицина (Oxford Medical, «Ескулаб»), хімчистка тощо. Заклади позначені табличкою кольору хакі з QR-кодом.",
+d_en:"Over 150 Lviv businesses give discounts or bonuses: restaurants and cafés (Kredens, Svit Kavy, Tsukernia), Planeta Kino, the Organ Hall, SportLife gyms, Jysk, clinics (Oxford Medical, Eskulab), dry cleaning and more. Participating places display a khaki sign with a QR code.",
+w:"Ветерани та військовослужбовці.",w_en:"Veterans and serving personnel.",
+h:"Покажіть посвідчення УБД у закладі; актуальний список — на сайті Львівської міськради.",h_en:"Show your combatant certificate at the venue; the current list is on the Lviv City Council website.",
+l:"https://city-adm.lviv.ua/help-for-veterans/lviv-business-for-veterans",s:"city-adm.lviv.ua"},
+{c:"disc",a:["ubd","inv","fam","rod"],t:"Спільнота бізнесу, дружнього до ветеранів",t_en:"Veteran-friendly business community",
+d:"Понад 110 компаній (енергетика, фінанси, освіта, IT, виробництво) приєдналися до 12 «Принципів бізнесу, дружнього до ветеранів та ветеранок» Мінветеранів: працевлаштування, адаптація, реабілітація, навчання, підтримка родин і ветеранського підприємництва.",
+d_en:"Over 110 companies (energy, finance, education, IT, manufacturing) have signed the Ministry of Veterans Affairs’ 12 “Principles of Veteran-Friendly Business”: hiring, adaptation, rehabilitation, training, support for families and veteran entrepreneurship.",
+w:"Ветерани та їхні родини як працівники й клієнти; компанії можуть приєднатися.",w_en:"Veterans and their families as employees and customers; companies can join.",
+h:"Ознайомтеся з принципами на сайті Мінветеранів; бізнес може подати заявку на приєднання.",h_en:"Read the principles on the ministry’s website; businesses can apply to join.",
+l:"https://mva.gov.ua/media/1/Принципи_бізнесу__дружнього_до_ветеранів_та_ветеранок.pdf",s:"mva.gov.ua"},
+{c:"pil",a:["ubd","inv"],t:"«Ветеранський спорт»: 1 500 грн на тренування",t_en:"“Veteran Sport”: UAH 1,500 for training",m:"1 500 грн",m_en:"UAH 1,500",
+d:"Державна виплата на оплату занять у спортивних закладах. Заявки приймають у визначені періоди (наприклад, 1–20 липня 2026 року); автоматично не нараховується, щоразу треба подавати нову заяву.",
+d_en:"A state payment for classes at sports facilities. Applications open in set windows (for example 1–20 July 2026); it is not automatic and you must apply each time.",
+w:"Ветерани від 18 років зі статусом УБД або інвалідністю внаслідок війни в Реєстрі ветеранів, з РНОКПП та Дія.Карткою банку-партнера.",w_en:"Veterans aged 18+ with combatant or war-disability status in the Veterans Register, a tax number and a Diia.Card from a partner bank.",
+h:"Подайте заяву в застосунку «Дія», послуга «Ветеранський спорт»; кошти надійдуть на Дія.Картку.",h_en:"Apply in the Diia app under “Veteran Sport”; money goes to your Diia.Card.",
+l:"https://diia.gov.ua/news/veteranskyi-sport-z-1-lypnia-podavaite-zaiavu-pro-1-500-hrn-dlia-zaniat-sportom",s:"diia.gov.ua"}
+];
+for(const x of DISC){x.en={t:x.t_en,d:x.d_en,w:x.w_en,h:x.h_en,m:x.m_en||x.m};D.push(x)}
+const ABROAD=[
+{c:"abroad",a:["ubd","inv","srv"],t:"MEDEVAC Ukraine: безоплатне лікування за кордоном",t_en:"MEDEVAC Ukraine: free treatment abroad",
+d:"Державна програма медичної евакуації та лікування в Європі за рахунок країн, що приймають пацієнта: екстрена й планова допомога, реабілітація. Лікування вже надавали в 33 країнах (найбільше — Німеччина, Латвія, Норвегія, Нідерланди, Польща); більшість пацієнтів — військові та ветерани.",
+d_en:"A state programme of medical evacuation and treatment in Europe, paid for by the receiving countries: emergency and planned care and rehabilitation. Patients have been treated in 33 countries (most in Germany, Latvia, Norway, the Netherlands and Poland); most are service members and veterans.",
+w:"Українці, постраждалі внаслідок війни, зокрема поранені військові та ветерани, за медичними критеріями програми.",w_en:"Ukrainians injured by the war, including wounded service members and veterans, who meet the programme’s medical criteria.",
+h:"Ваш лікар зі згоди пацієнта ініціює заявку, МОЗ подає запит європейським країнам. Координаційний центр: +38 068 331 0792, medevac@moz.gov.ua.",h_en:"Your doctor starts the application with your consent and the Ministry of Health sends the request to European countries. Coordination centre: +38 068 331 0792, medevac@moz.gov.ua.",
+l:"https://www.kmu.gov.ua/news/ponad-1200-ukraintsiv-proishly-bezoplatne-likuvannia-ta-reabilitatsiiu-za-kordonom-moz",s:"kmu.gov.ua · МОЗ"},
+{c:"abroad",a:["ubd","inv","srv"],t:"Invictus Games Ukraine: адаптивний спорт і міжнародні змагання",t_en:"Invictus Games Ukraine: adaptive sport and international competitions",
+d:"Спільнота «Ігор Нескорених»: відбір до національної збірної на міжнародні Invictus Games, спортивні табори з іноземними інструкторами, реабілітаційні програми за кордоном за підтримки Invictus Games Foundation (наприклад, у Колорадо, США) та адаптивні секції в містах України.",
+d_en:"The Invictus Games community: selection for the national team at the international Invictus Games, sports camps with foreign instructors, rehabilitation programmes abroad backed by the Invictus Games Foundation (for example in Colorado, USA) and adaptive sport groups in Ukrainian cities.",
+w:"Поранені, травмовані або хворі внаслідок служби військові та ветерани.",w_en:"Service members and veterans who were wounded, injured or became ill through service.",
+h:"Заповніть форму «Приєднатися» на сайті або напишіть на info@invictusgames.in.ua.",h_en:"Fill in the “Join” form on the website or email info@invictusgames.in.ua.",
+l:"https://invictusgames.in.ua/en/sports-camps-2/",s:"invictusgames.in.ua"},
+{c:"abroad",a:["ubd","inv"],t:"Лідерська програма для ветеранів у Єльському університеті (США)",t_en:"Ukrainian Veterans Leadership Program at Yale (USA)",
+d:"Програма Фонду Віктора Пінчука та Jackson School of Global Affairs Єльського університету: інтенсивне навчання лідерству, стратегічному мисленню та ухваленню рішень у США. Перша когорта стартувала у квітні 2026 року; фонд оголошує нові набори.",
+d_en:"A Viktor Pinchuk Foundation programme with Yale’s Jackson School of Global Affairs: intensive training in leadership, strategic thinking and decision-making in the USA. The first cohort started in April 2026; the foundation announces new intakes.",
+w:"Ветерани та ветеранки (відбір на конкурсній основі).",w_en:"Veterans (competitive selection).",
+h:"Стежте за оголошенням наборів на сайті фонду та подавайте заявку.",h_en:"Watch for intake announcements on the foundation’s website and apply.",
+l:"https://pinchukfund.org/en/projects/31362/",s:"pinchukfund.org"},
+{c:"abroad",a:["ubd","inv"],t:"Ветеранська лідерська програма ЧЕСНО у Великій Британії",t_en:"CHESNO Veteran Leadership Program in the UK",
+d:"Тижнева програма з Уорикським університетом і Warwick Business School для ветеранів, які хочуть впливати на ухвалення рішень і брати участь у громадському та політичному житті. Організатори покривають переліт, проживання й візову підтримку. Набір 2026 року завершено, програма проводиться щороку.",
+d_en:"A one-week programme with the University of Warwick and Warwick Business School for veterans who want to influence decision-making and take part in civic and political life. Flights, accommodation and visa support are covered. The 2026 intake has closed; the programme runs yearly.",
+w:"Ветерани з достатнім рівнем англійської та закордонним паспортом.",w_en:"Veterans with good enough English and a valid international passport.",
+h:"Слідкуйте за наступним набором на сайті ЧЕСНО; частина співбесіди англійською.",h_en:"Watch for the next intake on CHESNO’s website; part of the interview is in English.",
+l:"https://www.chesno.org/en/post/6853/",s:"chesno.org"},
+{c:"abroad",a:["ubd","inv"],t:"McCain Global Leaders Ukraine",t_en:"McCain Global Leaders Ukraine",
+d:"Тримісячна гібридна стипендія Інституту Маккейна з окремим напрямом «Ветерани»: онлайн-модулі лідерства, тижневий воркшоп за кордоном (2026 — Сараєво), робота над рекомендаціями для повоєнної відбудови, доступ до мережі інституту у Вашингтоні.",
+d_en:"A three-month hybrid fellowship from the McCain Institute with a dedicated Veterans sector: online leadership modules, a week-long workshop abroad (Sarajevo in 2026), work on recommendations for post-war reconstruction and access to the institute’s network in Washington, D.C.",
+w:"Мешканці України з 6+ роками професійного досвіду та робочою англійською; потрібен дозвіл на виїзд.",w_en:"People based in Ukraine with 6+ years of professional experience and working English; permission to travel abroad is required.",
+h:"Подайте CV, мотиваційний лист та есе на сайті інституту під час набору (у 2026 році — до кінця квітня).",h_en:"Submit a CV, cover letter and essay on the institute’s website during intake (end of April in 2026).",
+l:"https://www.mccaininstitute.org/programs/democracy-programs/mccain-global-leaders-ukraine/",s:"mccaininstitute.org"},
+{c:"abroad",a:["rod","fam","srv"],t:"Ukraine Global Scholars: навчання дітей за кордоном",t_en:"Ukraine Global Scholars: study abroad for children",
+d:"Безоплатна підготовка талановитих українських школярів до вступу в провідні школи та університети США й Великої Британії з повними стипендіями; випускники зобов'язуються повернутися працювати в Україну.",
+d_en:"Free preparation for talented Ukrainian school students to enter top schools and universities in the USA and UK on full scholarships; graduates commit to coming back to work in Ukraine.",
+w:"Учні старших класів з України, зокрема з родин ветеранів і військових.",w_en:"Secondary school students from Ukraine, including from veterans’ and military families.",
+h:"Подайте заявку під час щорічного набору на сайті програми.",h_en:"Apply during the annual intake on the programme’s website.",
+l:"https://mon.gov.ua/news/ukraine-global-scholars-stypendii-dlia-navchannia-za-kordonom",s:"mon.gov.ua"},
+{c:"abroad",a:["ubd","inv","fam","rod"],t:"Гранти уряду Великої Британії на ветеранські проєкти",t_en:"UK government grants for veterans’ projects",
+d:"Фонд інтегрованої безпеки Великої Британії (UK Integrated Security Fund) оголошує конкурси пропозицій щодо ветеранської політики в Україні: фінансування для громадських організацій і партнерів, що працюють з ветеранами.",
+d_en:"The UK Integrated Security Fund runs calls for proposals on veterans’ affairs in Ukraine, funding NGOs and partners working with veterans.",
+w:"Ветеранські громадські організації та партнери (не фізичні особи).",w_en:"Veterans’ NGOs and partners (not individuals).",
+h:"Стежте за оголошеннями на gov.uk і подайте заявку за формою конкурсу.",h_en:"Watch for calls on gov.uk and apply using the call’s form.",
+l:"https://gov.uk/government/news/call-for-proposals-under-uk-integrated-security-fund-on-veterans-affairs-in-ukraine",s:"gov.uk"},
+{c:"abroad",a:["ubd","inv","fam","rod"],t:"Якщо ви живете за кордоном",t_en:"If you live abroad",
+d:"Багато послуг доступні дистанційно: е-посвідчення ветерана та послуги в «Дії», вебпортал Пенсійного фонду для виплат, онлайн-маршрути «Ветеран PRO», безоплатна правнича допомога через Telegram, психологічна підтримка онлайн. Документи (паспорт, довіреності) оформлюють у консульствах України; частина пільг (комунальні, проїзд) діє лише в Україні.",
+d_en:"Many services work remotely: the e-veteran certificate and services in Diia, the Pension Fund web portal for payments, Veteran PRO online routes, free legal aid via Telegram and online psychological support. Documents (passports, powers of attorney) are handled at Ukrainian consulates; some benefits (utilities, transport) apply only in Ukraine.",
+w:"Ветерани, військові та їхні родини, які тимчасово чи постійно перебувають за кордоном.",w_en:"Veterans, service members and their families staying abroad temporarily or permanently.",
+h:"Почніть з «Ветеран PRO» та «Дії»; щодо документів — зверніться до консульства України в країні перебування.",h_en:"Start with Veteran PRO and Diia; for documents, contact the Ukrainian consulate in your country.",
+l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua"}
+];
+for(const x of ABROAD){x.en={t:x.t_en,d:x.d_en,w:x.w_en,h:x.h_en,m:x.m_en||x.m};D.push(x)}
+const col=Object.fromEntries(CATS.map(c=>[c[0],c]));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const UI={
+uk:{all:"Усі",allc:"Усе",found:(a,b)=>`Знайдено: ${a} з ${b}`,who:"Хто має право",how:"Як отримати",src:"Офіційне джерело →",empty:"Нічого не знайдено. Спробуйте інше слово або скиньте фільтри.",reset:"Скинути фільтри",ph:"Пошук: житло, грант, лікування, ліки, проїзд…",audl:"Для кого",tabl:"Категорії"},
+en:{all:"All",allc:"All",found:(a,b)=>`Showing ${a} of ${b}`,who:"Who qualifies",how:"How to apply",src:"Official source →",empty:"Nothing found. Try another word or reset the filters.",reset:"Reset filters",ph:"Search: housing, grant, treatment, medicines, transport…",audl:"Who it is for",tabl:"Categories"}};
+const TX={en:{
+sub:"Business opportunities, grants and benefits for veterans and their families",
+lead:"Grants, loans, veteran business status, public procurement and training for entrepreneurs, plus payments, healthcare, housing, education and legal aid. For veterans, serving personnel, families of the fallen and foreign defenders. Every card shows who qualifies, how to apply and a link to the official source. <b>Up to date as of 3 December 2026.</b>",
+srch:"Search",chk:"Check the conditions on the official website before applying",ph:"Key phone numbers",
+p1:"Unified Veterans Line of the Ministry of Veterans Affairs: advice on services, rights and guarantees",
+p2:"Free legal aid (weekdays 8:00–18:00)",p3:"Lifeline Ukraine: 24/7 psychological support for veterans and families",p4:"Government hotline",
+nt:"Good to know",
+n1:"Compiled on 3 December 2026 from open sources: websites of the Cabinet of Ministers, the Ministry of Veterans Affairs, the Ministry of Economy, the Ministry of Defence, the Pension Fund, the State Employment Service, the Ukrainian Veterans Fund, Diia.Business, banks and NGOs. Payment amounts, deadlines and programme conditions change often, so always check the official source or ask a veteran support specialist in your community. Phone numbers work within Ukraine. Programme names and services are Ukrainian, and most applications are made in Ukrainian via Diia.",
+n2:"This site is for reference and is not an official government resource. Key laws (in Ukrainian): <a href=\"https://zakon.rada.gov.ua/laws/show/3551-12\">“On the Status of War Veterans and Guarantees of Their Social Protection”</a> and <a href=\"https://zakon.rada.gov.ua/laws/show/2011-12\">“On Social and Legal Protection of Service Members and Their Families”</a>.",
+ft:"Veteran Business Hub · a guide for veterans and their families · compiled 03.12.2026"}};
+const ORIG={};for(const el of document.querySelectorAll("[data-k]"))ORIG[el.dataset.k]=el.innerHTML;
+let cat="all",aud="all",q="",lang="uk";
+try{lang=location.hash==="#en"?"en":location.hash==="#uk"?"uk":(localStorage.getItem("vbh-lang")||"uk")}catch(e){}
+const $=id=>document.getElementById(id);
+const F=x=>lang==="en"&&x.en?{...x,...x.en}:x;
+const catName=c=>lang==="en"?(c[3]||c[1]):c[1];
+const audName=a=>(lang==="en"?AUD_EN:AUD_UK)[a];
+function audBar(){$("aud").innerHTML=[["all",UI[lang].all],...["ubd","inv","fam","rod","srv","for"].map(k=>[k,audName(k)])].map(([k,v])=>`<button type="button" data-a="${k}" aria-pressed="${k===aud}">${v}</button>`).join("")}
+function setLang(l){
+ lang=l;document.documentElement.lang=l==="en"?"en":"uk";
+ for(const el of document.querySelectorAll("[data-k]"))el.innerHTML=l==="en"?(TX.en[el.dataset.k]??ORIG[el.dataset.k]):ORIG[el.dataset.k];
+ for(const b of document.querySelectorAll(".lang button"))b.setAttribute("aria-pressed",b.dataset.lang===l);
+ $("q").placeholder=UI[l].ph;$("aud").setAttribute("aria-label",UI[l].audl);$("tabs").setAttribute("aria-label",UI[l].tabl);
+ document.title=l==="en"?"Veteran Business Hub":"Veteran Business Hub — ветеранам";
+ try{localStorage.setItem("vbh-lang",l)}catch(e){}
+ audBar();render();
+}
+function match(x){
+ if(aud!=="all"&&!x.a.includes(aud))return false;
+ if(!q)return true;
+ const y=F(x);return [y.t,y.d,y.w,y.h,y.m||"",x.t,x.d,catName(col[x.c])].join(" ").toLowerCase().includes(q);
+}
+function render(){
+ const u=UI[lang],pool=D.filter(match);
+ const n=k=>k==="all"?pool.length:pool.filter(x=>x.c===k).length;
+ $("tabs").innerHTML=[["all",u.allc],...CATS.map(c=>[c[0],catName(c)])].filter(([k])=>k==="all"||D.some(x=>x.c===k)).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}">${v}<span class="n">${n(k)}</span></button>`).join("");
+ const it=$("intro");it.hidden=aud!=="for";it.textContent=lang==="en"?"Foreign volunteers serving in Ukraine’s Defence Forces have the same pay, status and veteran benefits as Ukrainians, plus routes to residence, immigration and citizenship. The cards below cover what is specific to you; the general cards (benefits, healthcare, business) apply once you have combatant (UBD) status.":"Іноземці, які служать у Силах оборони України, мають те саме грошове забезпечення, статус і ветеранські пільги, що й українці, а також шляхи до посвідки, імміграції та громадянства. Нижче — те, що стосується саме іноземців; загальні картки (пільги, лікування, бізнес) діють після отримання статусу УБД.";
+ const ord=Object.fromEntries(CATS.map((c,i)=>[c[0],i]));const list=pool.filter(x=>cat==="all"||x.c===cat).sort((p,r)=>ord[p.c]-ord[r.c]);
+ $("count").textContent=u.found(list.length,D.length);
+ $("grid").innerHTML=list.length?list.map(x0=>{const x=F(x0),c=col[x.c];return `<article class="card">
+  <div class="cat"><span class="dot" style="background:${c[2]}"></span>${esc(catName(c))}</div>
+  <h3>${esc(x.t)}</h3>${x.m?`<span class="amt">${esc(x.m)}</span>`:""}
+  <p>${esc(x.d)}</p>
+  <dl><div><dt>${u.who}</dt><dd>${esc(x.w)}</dd></div><div><dt>${u.how}</dt><dd>${esc(x.h)}</dd></div></dl>
+  <div class="tags">${x.a.map(a=>`<span class="tag">${esc(audName(a))}</span>`).join("")}</div>
+  <a class="go" href="${esc(x.l)}" target="_blank" rel="noopener">${u.src}<span class="src">${esc(x.s)}</span></a></article>`}).join("")
+ :`<div class="empty">${u.empty}<br><button type="button" id="reset">${u.reset}</button></div>`;
+}
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;render()}});
+$("aud").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;aud=b.dataset.a;audBar();render()});
+$("grid").addEventListener("click",e=>{if(e.target.id==="reset"){cat="all";aud="all";q="";$("q").value="";audBar();render()}});
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.lang)});
+window.addEventListener("hashchange",()=>{if(location.hash==="#en"||location.hash==="#uk")setLang(location.hash.slice(1))});
+setLang(lang);
+}
+</script>
+</body>
+</html>
