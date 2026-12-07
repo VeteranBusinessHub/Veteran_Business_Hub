@@ -94,7 +94,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;text-ali
   <div class="top"><div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
   <h1>Veteran Business Hub</h1>
   <p class="sub" data-k="sub">Бізнес-можливості, гранти та пільги для ветеранів і їхніх родин</p>
-  <p class="lead" data-k="lead">Гранти, кредити, статус ветеранського бізнесу, закупівлі та навчання для підприємців, а також виплати, лікування, житло, освіта й правова допомога. Для ветеранів, військовослужбовців, родин загиблих та іноземних захисників. Кожна картка: хто має право, як звернутися та посилання на офіційне джерело. <b>Актуально на 3 грудня 2026 року.</b></p>
+  <p class="lead" data-k="lead">Гранти, кредити, статус ветеранського бізнесу, закупівлі та навчання для підприємців, а також виплати, лікування, житло, освіта й правова допомога. Для ветеранів, військовослужбовців, родин загиблих та іноземних захисників. Кожна картка: хто має право, як звернутися та посилання на офіційне джерело. <b>Актуально на 7 грудня 2026 року.</b></p>
   <div class="search" role="search">
    <label><span class="sr" style="position:absolute;left:-9999px" data-k="srch">Пошук</span>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a5868" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -129,11 +129,11 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;text-ali
 <section class="band note" aria-labelledby="nt">
  <div class="wrap">
   <h2 id="nt" data-k="nt">Важливо знати</h2>
-  <p data-k="n1">Інформацію зібрано 3 грудня 2026 року з відкритих джерел: сайтів Кабінету Міністрів, Мінветеранів, Мінекономіки, Міноборони, Пенсійного фонду, Державного центру зайнятості, Українського ветеранського фонду, «Дія.Бізнес», банків і громадських організацій. Розміри виплат, строки та умови програм часто змінюються, тому завжди перевіряйте актуальну інформацію за посиланням на офіційне джерело або у фахівця із супроводу ветеранів у своїй громаді.</p>
+  <p data-k="n1">Інформацію зібрано 7 грудня 2026 року з відкритих джерел: сайтів Кабінету Міністрів, Мінветеранів, Мінекономіки, Міноборони, Пенсійного фонду, Державного центру зайнятості, Українського ветеранського фонду, «Дія.Бізнес», банків і громадських організацій. Розміри виплат, строки та умови програм часто змінюються, тому завжди перевіряйте актуальну інформацію за посиланням на офіційне джерело або у фахівця із супроводу ветеранів у своїй громаді.</p>
   <p data-k="n2">Цей сайт є довідковим і не є офіційним ресурсом державного органу. Основні закони: <a href="https://zakon.rada.gov.ua/laws/show/3551-12">«Про статус ветеранів війни, гарантії їх соціального захисту»</a> та <a href="https://zakon.rada.gov.ua/laws/show/2011-12">«Про соціальний і правовий захист військовослужбовців та членів їх сімей»</a>.</p>
  </div>
 </section>
-<footer data-k="ft">Veteran Business Hub · довідник для ветеранів, ветеранок та їхніх родин · укладено 03.12.2026</footer>
+<footer data-k="ft">Veteran Business Hub · довідник для ветеранів, ветеранок та їхніх родин · укладено 07.12.2026</footer>
 
 <script>
 {
@@ -694,6 +694,33 @@ h:"Почніть з «Ветеран PRO» та «Дії»; щодо докум
 l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua"}
 ];
 for(const x of ABROAD){x.en={t:x.t_en,d:x.d_en,w:x.w_en,h:x.h_en,m:x.m_en||x.m};D.push(x)}
+const WEEK1=[
+{c:"grant",a:["ubd","fam","rod","srv"],t:"Освітньо-грантова програма «Траєкторія»",t_en:"“Trajectory” education and grant programme",m:"1 млн грн",m_en:"UAH 1 million",
+d:"Національна програма Мінекономіки для масштабування бізнесу: навчання (масштабування, B2B-продажі в мережі, державні гранти) і по 1 млн грн для 10 переможців сезону. Перевага — виробникам товарів і B2B-сервісам. Третій сезон приймав заявки до 31 серпня 2026 року; стежте за наступним.",
+d_en:"A Ministry of Economy national programme for scaling a business: training (scaling, B2B sales to retail chains, state grants) and UAH 1 million each for 10 winners per season. Goods producers and B2B services are preferred. Season 3 took applications until 31 August 2026; watch for the next one.",
+w:"Ветеранський бізнес (засновники — ветерани, військові або члени їхніх сімей, родини загиблих, полонених, зниклих) і бізнес, дружній до ветеранів (офіційно працевлаштовує щонайменше одного ветерана).",w_en:"Veteran businesses (founded by veterans, service members or their families, families of the fallen, captured or missing) and veteran-friendly businesses (officially employing at least one veteran).",
+h:"Умови та форма заявки — на сайті програми trayektoriya.business під час набору.",h_en:"Conditions and the application form are on trayektoriya.business during intake.",
+l:"https://www.kmu.gov.ua/news/traiektoriia-vidkryvaie-tretii-sezon-10-milioniv-hryven-na-masshtabuvannia-veteranskoho-biznesu",s:"kmu.gov.ua"},
+{c:"med",a:["ubd","inv","srv"],t:"Корекція рубців після поранень і опіків",t_en:"Scar correction after wounds and burns",
+d:"Експериментальна державна послуга з корекції рубців для військових і ветеранів з пораненнями або опіками. Діє до 31 грудня 2026 року; чи продовжать її на 2027 рік, уточнюйте в Мінветеранів.",
+d_en:"An experimental state service for scar correction for service members and veterans with wounds or burns. It runs until 31 December 2026; check with the Ministry of Veterans Affairs whether it continues in 2027.",
+w:"Військовослужбовці та ветерани з рубцями після поранень чи опіків.",w_en:"Service members and veterans with scars from wounds or burns.",
+h:"Зверніться до сімейного лікаря, фахівця із супроводу або підрозділу ветеранської політики громади.",h_en:"Ask your family doctor, a veteran support specialist or your community’s veterans’ policy unit.",
+l:"https://suspilne.media/1174502-urad-zapuskae-veteranskij-kodeks-ta-novi-programi-pidtrimki-zahisnikiv-ukraini/",s:"suspilne.media · рішення уряду"},
+{c:"nav",a:ALL,t:"Державні ветеранські простори",t_en:"State veterans’ spaces",
+d:"Центри «єдиного вікна» для ветеранів, їхніх родин і родин загиблих: консультації, послуги, події та підтримка. Усього заплановано 153 простори; перші відкрито у 2026 році (Кривий Ріг, Луцьк, Івано-Франківськ).",
+d_en:"One-stop centres for veterans, their families and families of the fallen: advice, services, events and support. 153 spaces are planned in total; the first opened in 2026 (Kryvyi Rih, Lutsk, Ivano-Frankivsk).",
+w:"Ветерани, члени їхніх сімей, родини загиблих захисників.",w_en:"Veterans, their family members and families of fallen defenders.",
+h:"Дізнайтеся адресу найближчого простору в громаді або на «Ветеран PRO».",h_en:"Find the nearest space through your community or on Veteran PRO.",
+l:"https://veteranpro.gov.ua/",s:"veteranpro.gov.ua"},
+{c:"nav",a:["ubd","inv","fam"],t:"Витяг з Реєстру ветеранів у «Дії»",t_en:"War Veterans Register extract in Diia",
+d:"Витяг з Єдиного державного реєстру ветеранів війни можна замовити в застосунку «Дія» за кілька кліків. Він підтверджує статус для пільг, грантів, роботодавців і банків.",
+d_en:"An extract from the Unified State Register of War Veterans can be ordered in the Diia app in a few taps. It confirms your status for benefits, grants, employers and banks.",
+w:"Особи, внесені до Реєстру ветеранів війни.",w_en:"People entered in the War Veterans Register.",
+h:"Відкрийте «Дію» та оберіть послугу витягу з Реєстру ветеранів.",h_en:"Open Diia and choose the Veterans Register extract service.",
+l:"https://diia.gov.ua/news/1-veteranskyi-servis-u-dii-zamovliaite-vytiah-z-reiestru-veteraniv-u-kilka-klikiv",s:"diia.gov.ua"}
+];
+for(const x of WEEK1){x.en={t:x.t_en,d:x.d_en,w:x.w_en,h:x.h_en,m:x.m_en||x.m};D.push(x)}
 const col=Object.fromEntries(CATS.map(c=>[c[0],c]));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const UI={
@@ -701,14 +728,14 @@ uk:{all:"Усі",allc:"Усе",found:(a,b)=>`Знайдено: ${a} з ${b}`,who
 en:{all:"All",allc:"All",found:(a,b)=>`Showing ${a} of ${b}`,who:"Who qualifies",how:"How to apply",src:"Official source →",empty:"Nothing found. Try another word or reset the filters.",reset:"Reset filters",ph:"Search: housing, grant, treatment, medicines, transport…",audl:"Who it is for",tabl:"Categories"}};
 const TX={en:{
 sub:"Business opportunities, grants and benefits for veterans and their families",
-lead:"Grants, loans, veteran business status, public procurement and training for entrepreneurs, plus payments, healthcare, housing, education and legal aid. For veterans, serving personnel, families of the fallen and foreign defenders. Every card shows who qualifies, how to apply and a link to the official source. <b>Up to date as of 3 December 2026.</b>",
+lead:"Grants, loans, veteran business status, public procurement and training for entrepreneurs, plus payments, healthcare, housing, education and legal aid. For veterans, serving personnel, families of the fallen and foreign defenders. Every card shows who qualifies, how to apply and a link to the official source. <b>Up to date as of 7 December 2026.</b>",
 srch:"Search",chk:"Check the conditions on the official website before applying",ph:"Key phone numbers",
 p1:"Unified Veterans Line of the Ministry of Veterans Affairs: advice on services, rights and guarantees",
 p2:"Free legal aid (weekdays 8:00–18:00)",p3:"Lifeline Ukraine: 24/7 psychological support for veterans and families",p4:"Government hotline",
 nt:"Good to know",
-n1:"Compiled on 3 December 2026 from open sources: websites of the Cabinet of Ministers, the Ministry of Veterans Affairs, the Ministry of Economy, the Ministry of Defence, the Pension Fund, the State Employment Service, the Ukrainian Veterans Fund, Diia.Business, banks and NGOs. Payment amounts, deadlines and programme conditions change often, so always check the official source or ask a veteran support specialist in your community. Phone numbers work within Ukraine. Programme names and services are Ukrainian, and most applications are made in Ukrainian via Diia.",
+n1:"Compiled on 7 December 2026 from open sources: websites of the Cabinet of Ministers, the Ministry of Veterans Affairs, the Ministry of Economy, the Ministry of Defence, the Pension Fund, the State Employment Service, the Ukrainian Veterans Fund, Diia.Business, banks and NGOs. Payment amounts, deadlines and programme conditions change often, so always check the official source or ask a veteran support specialist in your community. Phone numbers work within Ukraine. Programme names and services are Ukrainian, and most applications are made in Ukrainian via Diia.",
 n2:"This site is for reference and is not an official government resource. Key laws (in Ukrainian): <a href=\"https://zakon.rada.gov.ua/laws/show/3551-12\">“On the Status of War Veterans and Guarantees of Their Social Protection”</a> and <a href=\"https://zakon.rada.gov.ua/laws/show/2011-12\">“On Social and Legal Protection of Service Members and Their Families”</a>.",
-ft:"Veteran Business Hub · a guide for veterans and their families · compiled 03.12.2026"}};
+ft:"Veteran Business Hub · a guide for veterans and their families · compiled 07.12.2026"}};
 const ORIG={};for(const el of document.querySelectorAll("[data-k]"))ORIG[el.dataset.k]=el.innerHTML;
 let cat="all",aud="all",q="",lang="uk";
 try{lang=location.hash==="#en"?"en":location.hash==="#uk"?"uk":(localStorage.getItem("vbh-lang")||"uk")}catch(e){}
