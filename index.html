@@ -3,19 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Veteran Business Hub</title>
+<title>Пільги, виплати й гранти для ветеранів, УБД та родин | Veteran Business Hub</title>
 <meta name="google-site-verification" content="edeYZhYuIwmx6c1rrypL6smEa2qvbl9iqIFsUjkAgDs" />
-<meta name="description" content="Veteran Business Hub: гранти, кредити, пільги, виплати, знижки та можливості для ветеранів, військових і їхніх родин в Україні та за кордоном. Grants, benefits and opportunities for Ukrainian veterans and families (UA/EN).">
+<meta name="description" content="Пільги, виплати, гранти та знижки для ветеранів, УБД, військових і родин загиблих в Україні: хто має право, як отримати, офіційні джерела. Оновлюється щотижня. UA/EN.">
 <link rel="canonical" href="https://veteranbusinesshub.vercel.app/">
 <link rel="alternate" hreflang="uk" href="https://veteranbusinesshub.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://veteranbusinesshub.vercel.app/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://veteranbusinesshub.vercel.app/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Veteran Business Hub">
 <meta property="og:url" content="https://veteranbusinesshub.vercel.app/">
-<meta property="og:title" content="Veteran Business Hub">
-<meta property="og:description" content="Гранти, пільги, знижки та можливості для ветеранів, військових і їхніх родин. Grants, benefits and opportunities for Ukrainian veterans and families.">
+<meta property="og:title" content="Veteran Business Hub: пільги, виплати й гранти для ветеранів">
+<meta property="og:description" content="Довідник пільг, виплат, грантів і можливостей для ветеранів, УБД, військових та їхніх родин, з посиланнями на офіційні джерела. Guide for Ukrainian veterans (UA/EN).">
+<meta property="og:image" content="https://veteranbusinesshub.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Veteran Business Hub: довідник для ветеранів і їхніх родин">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:locale:alternate" content="en_GB">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3a6e">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Veteran Business Hub", "url": "https://veteranbusinesshub.vercel.app/", "inLanguage": ["uk", "en"], "description": "Пільги, виплати, гранти та знижки для ветеранів, УБД, військових і родин загиблих в Україні: хто має право, як отримати, офіційні джерела. Оновлюється щотижня. UA/EN.", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://veteranbusinesshub.vercel.app/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Як отримати статус УБД?", "acceptedAnswer": {"@type": "Answer", "text": "Чинним військовим статус надають автоматично: частина вносить дані про бойове завдання до Реєстру ветеранів війни протягом 5 днів. Якщо цього не сталося, можна подати документи до комісії самостійно (поштою або через «Дію»), а після звільнення — через ТЦК та СП. Рішення — до 30 днів."}}, {"@type": "Question", "name": "Чи можна зараз отримати землю як УБД?", "acceptedAnswer": {"@type": "Answer", "text": "Під час воєнного стану безоплатна передача державної та комунальної землі у приватну власність заборонена, також і для УБД. Можна подати клопотання до громади та стати в чергу; винятки — ділянка під вашою будівлею або отримана в користування до 2002 року."}}, {"@type": "Question", "name": "Які гранти є для ветеранів на власну справу?", "acceptedAnswer": {"@type": "Answer", "text": "Державний грант для ветеранів і членів їхніх сімей (до 1 млн грн), мікрогрант «Власна справа» (до 1 млн грн), конкурс «Варто» Українського ветеранського фонду (500 тис.–1,5 млн грн) і компенсація витрат до 20 000 грн."}}, {"@type": "Question", "name": "Які пільги мають іноземці, що служать у ЗСУ?", "acceptedAnswer": {"@type": "Answer", "text": "Іноземці за контрактом отримують те саме грошове забезпечення, статус УБД і ветеранські пільги, що й українці, посвідку на проживання на час контракту плюс 6 місяців, право на імміграцію та спрощене набуття громадянства."}}]}</script>
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +57,7 @@ h1{font:700 clamp(32px,6vw,52px)/1.05 Unbounded,sans-serif;margin:0;text-wrap:ba
 .search input{width:100%;font:inherit;font-size:17px;padding:14px 16px 14px 48px;border-radius:12px;border:2px solid transparent;background:#fff;color:#121a24;min-height:52px}
 .search input:focus{border-color:var(--sun);outline:none}
 .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none}
-.top{display:flex;justify-content:flex-end;margin-bottom:-8px}.lang{display:inline-flex;border:1.5px solid #6f94c0;border-radius:10px;overflow:hidden}.lang button{font:600 15px "Golos Text",sans-serif;min-height:44px;min-width:56px;border:0;background:transparent;color:#fff;cursor:pointer}.lang button[aria-pressed=true]{background:var(--sun);color:#10223a}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-bottom:-8px}.gl{color:#fff;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}.lang{display:inline-flex;border:1.5px solid #6f94c0;border-radius:10px;overflow:hidden}.lang button{font:600 15px "Golos Text",sans-serif;min-height:44px;min-width:56px;border:0;background:transparent;color:#fff;cursor:pointer}.lang button[aria-pressed=true]{background:var(--sun);color:#10223a}
 .aud{display:flex;flex-wrap:wrap;gap:8px}
 .aud button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #6f94c0;background:transparent;color:#fff;cursor:pointer}
 .aud button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#10223a;font-weight:600}
@@ -83,6 +92,7 @@ dd{margin:0}
 .ph span{font-size:15px;color:#d7e3f2}
 .note .wrap{max-width:820px}
 .note p{color:var(--mute);margin:0 0 12px}
+.faqs .wrap{max-width:900px}.faqs h2{font:700 clamp(22px,3vw,30px)/1.1 Unbounded,sans-serif;margin:0 0 18px}.faqs details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 10px}.faqs summary{font-weight:600;cursor:pointer;min-height:28px}.faqs details p{margin:10px 0 0}.faqs .more{margin:16px 0 0;font-weight:600}
 footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;text-align:center}
 @media(max-width:600px){.tabs button{font-size:14px;padding:9px 12px}h1{max-width:none}}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -91,7 +101,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;text-ali
 <body>
 <header class="band">
  <div class="wrap">
-  <div class="top"><div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+  <div class="top"><a class="gl" href="/guides/" data-k="gl">Довідники</a><div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
   <h1>Veteran Business Hub</h1>
   <p class="sub" data-k="sub">Бізнес-можливості, гранти та пільги для ветеранів і їхніх родин</p>
   <p class="lead" data-k="lead">Гранти, кредити, статус ветеранського бізнесу, закупівлі та навчання для підприємців, а також виплати, лікування, житло, освіта й правова допомога. Для ветеранів, військовослужбовців, родин загиблих та іноземних захисників. Кожна картка: хто має право, як звернутися та посилання на офіційне джерело. <b>Актуально на 14 грудня 2026 року.</b></p>
@@ -111,8 +121,20 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;text-ali
   <div class="meta"><span id="count" aria-live="polite"></span><span data-k="chk">Перевіряйте умови на офіційному сайті перед зверненням</span></div>
   <p class="intro" id="intro" hidden></p>
   <div class="grid" id="grid"></div>
+  <noscript><p>Для пошуку та фільтрів увімкніть JavaScript. Короткі відповіді на часті запитання — у <a href="/guides/">довідниках</a>.</p></noscript>
  </div>
 </main>
+
+<section class="band faqs" aria-labelledby="fq">
+ <div class="wrap">
+  <h2 id="fq" data-k="fq">Часті запитання</h2>
+  <details><summary data-k="q1">Як отримати статус УБД?</summary><p><span data-k="a1">Чинним військовим статус надають автоматично: частина вносить дані про бойове завдання до Реєстру ветеранів війни протягом 5 днів. Якщо цього не сталося, можна подати документи до комісії самостійно (поштою або через «Дію»), а після звільнення — через ТЦК та СП. Рішення — до 30 днів.</span> <a href="/guides/status-ubd/" data-k="m1">Детальніше →</a></p></details>
+  <details><summary data-k="q2">Чи можна зараз отримати землю як УБД?</summary><p><span data-k="a2">Під час воєнного стану безоплатна передача державної та комунальної землі у приватну власність заборонена, також і для УБД. Можна подати клопотання до громади та стати в чергу; винятки — ділянка під вашою будівлею або отримана в користування до 2002 року.</span> <a href="/guides/zemlia-ubd/" data-k="m2">Детальніше →</a></p></details>
+  <details><summary data-k="q3">Які гранти є для ветеранів на власну справу?</summary><p><span data-k="a3">Державний грант для ветеранів і членів їхніх сімей (до 1 млн грн), мікрогрант «Власна справа» (до 1 млн грн), конкурс «Варто» Українського ветеранського фонду (500 тис.–1,5 млн грн) і компенсація витрат до 20 000 грн.</span> <a href="/guides/granty-veteranam/" data-k="m3">Детальніше →</a></p></details>
+  <details><summary data-k="q4">Які пільги мають іноземці, що служать у ЗСУ?</summary><p><span data-k="a4">Іноземці за контрактом отримують те саме грошове забезпечення, статус УБД і ветеранські пільги, що й українці, посвідку на проживання на час контракту плюс 6 місяців, право на імміграцію та спрощене набуття громадянства.</span> <a href="/guides/foreign-volunteers/" data-k="m4">Детальніше →</a></p></details>
+  <p class="more"><a href="/guides/" data-k="allg">Усі довідники →</a></p>
+ </div>
+</section>
 
 <section class="band phones" aria-labelledby="ph">
  <div class="wrap">
@@ -736,6 +758,21 @@ const UI={
 uk:{all:"Усі",allc:"Усе",found:(a,b)=>`Знайдено: ${a} з ${b}`,who:"Хто має право",how:"Як отримати",src:"Офіційне джерело →",empty:"Нічого не знайдено. Спробуйте інше слово або скиньте фільтри.",reset:"Скинути фільтри",ph:"Пошук: житло, грант, лікування, ліки, проїзд…",audl:"Для кого",tabl:"Категорії"},
 en:{all:"All",allc:"All",found:(a,b)=>`Showing ${a} of ${b}`,who:"Who qualifies",how:"How to apply",src:"Official source →",empty:"Nothing found. Try another word or reset the filters.",reset:"Reset filters",ph:"Search: housing, grant, treatment, medicines, transport…",audl:"Who it is for",tabl:"Categories"}};
 const TX={en:{
+gl:"Guides",
+fq:"Frequently asked questions",
+q1:"How do I get combatant (UBD) status?",
+a1:"Serving personnel get it automatically: the unit enters combat-task data into the War Veterans Register within 5 days. If that does not happen, you can apply to a commission yourself (by post or in Diia), or after discharge through the territorial recruitment centre. A decision takes up to 30 days.",
+m1:"Details (in Ukrainian) →",
+q2:"Can combatants get a free land plot now?",
+a2:"Under martial law the free transfer of state and municipal land into private ownership is banned, including for combatants. You can still apply to your community and join the queue; exceptions are land under a building you own or land you were given to use before 2002.",
+m2:"Details (in Ukrainian) →",
+q3:"What business grants are there for veterans?",
+a3:"The state grant for veterans and their families (up to UAH 1 million), the “Own Business” microgrant (up to UAH 1 million), the Ukrainian Veterans Fund “Varto” contest (UAH 500k–1.5 million) and an expense refund of up to UAH 20,000.",
+m3:"Details (in Ukrainian) →",
+q4:"What do foreigners serving in Ukraine’s army get?",
+a4:"Foreigners under contract get the same pay, combatant status and veteran benefits as Ukrainians, a residence permit for the contract plus 6 months, a right to immigrate and simplified citizenship.",
+m4:"Read the English guide →",
+allg:"All guides →",
 sub:"Business opportunities, grants and benefits for veterans and their families",
 lead:"Grants, loans, veteran business status, public procurement and training for entrepreneurs, plus payments, healthcare, housing, education and legal aid. For veterans, serving personnel, families of the fallen and foreign defenders. Every card shows who qualifies, how to apply and a link to the official source. <b>Up to date as of 14 December 2026.</b>",
 srch:"Search",chk:"Check the conditions on the official website before applying",ph:"Key phone numbers",
@@ -748,6 +785,11 @@ ft:"Veteran Business Hub · a guide for veterans and their families · compiled 
 const ORIG={};for(const el of document.querySelectorAll("[data-k]"))ORIG[el.dataset.k]=el.innerHTML;
 let cat="all",aud="all",q="",lang="uk";
 try{lang=location.hash==="#en"?"en":location.hash==="#uk"?"uk":(localStorage.getItem("vbh-lang")||"uk")}catch(e){}
+const P=new URLSearchParams(location.search);
+if(P.get("lang")==="en"||P.get("lang")==="uk")lang=P.get("lang");
+if(P.get("cat")&&CATS.some(c=>c[0]===P.get("cat")))cat=P.get("cat");
+if(P.get("a")&&AUD_UK[P.get("a")])aud=P.get("a");
+if(P.get("q")){q=P.get("q").trim().toLowerCase();document.getElementById("q").value=P.get("q")}
 const $=id=>document.getElementById(id);
 const F=x=>lang==="en"&&x.en?{...x,...x.en}:x;
 const catName=c=>lang==="en"?(c[3]||c[1]):c[1];
@@ -758,7 +800,8 @@ function setLang(l){
  for(const el of document.querySelectorAll("[data-k]"))el.innerHTML=l==="en"?(TX.en[el.dataset.k]??ORIG[el.dataset.k]):ORIG[el.dataset.k];
  for(const b of document.querySelectorAll(".lang button"))b.setAttribute("aria-pressed",b.dataset.lang===l);
  $("q").placeholder=UI[l].ph;$("aud").setAttribute("aria-label",UI[l].audl);$("tabs").setAttribute("aria-label",UI[l].tabl);
- document.title=l==="en"?"Veteran Business Hub":"Veteran Business Hub — ветеранам";
+ {const c=document.querySelector('link[rel=canonical]');if(c)c.href=l==="en"?"https://veteranbusinesshub.vercel.app/?lang=en":"https://veteranbusinesshub.vercel.app/";}
+ document.title=l==="en"?"Benefits, payments and grants for Ukrainian veterans | Veteran Business Hub":"Пільги, виплати й гранти для ветеранів, УБД та родин | Veteran Business Hub";
  try{localStorage.setItem("vbh-lang",l)}catch(e){}
  audBar();render();
 }

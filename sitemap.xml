@@ -1,8 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://veteranbusinesshub.vercel.app/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://veteranbusinesshub.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://veteranbusinesshub.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://veteranbusinesshub.vercel.app/"/>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://veteranbusinesshub.vercel.app/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://veteranbusinesshub.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://veteranbusinesshub.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://veteranbusinesshub.vercel.app/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://veteranbusinesshub.vercel.app/guides/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veteranbusinesshub.vercel.app/guides/status-ubd/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veteranbusinesshub.vercel.app/guides/zemlia-ubd/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veteranbusinesshub.vercel.app/guides/granty-veteranam/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veteranbusinesshub.vercel.app/guides/foreign-volunteers/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
